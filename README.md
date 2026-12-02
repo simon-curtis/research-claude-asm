@@ -17,22 +17,35 @@ This repository is an experiment that answers that question with data. We give C
 
 ## Why this question
 
-People wrote large programs in assembly before C was common. RollerCoaster Tycoon (1999) is a famous late example: one person wrote almost the full game in x86 assembly. That person had an assembler, a debugger and a lot of skill.
+Languages like FORTRAN (1957) and C (1972) exist because assembly is hard for people:
 
-A model today can use much stronger tools:
+- You track every register and stack slot by hand.
+- Mistakes are silent. A compiler catches many of them.
+- Assembly runs on one processor family only.
 
-- static analysis
-- a decompiler (Ghidra)
-- a call graph that must be a DAG
-- formal models (TLA+ and Lean)
-- fuzzing
+Some people kept going anyway. One person wrote almost all of RollerCoaster Tycoon (1999) in x86 assembly.
 
-We want to know if these tools make prompt-to-assembly a practical path, and where that path breaks.
+A model does not have these human limits. It writes thousands of lines in minutes. Separate tools can check the binary, so the checks do not have to live in a language. And assembly that follows the System V ABI can call libc or any compiled library through the linker's PLT stubs. So a prompt can go straight to linked assembly, with no language in between. (This experiment uses raw syscalls and no libc, so every instruction is the model's.)
+
+### The pit of success
+
+A *pit of success* is a setup where the easy path is also the correct path. For people, the language is that pit: type safety, memory safety and abstractions. Without a language, what gives an agent the same? This experiment puts each guarantee in a tool instead:
+
+| A language gives | Here |
+|---|---|
+| Type checks, calling convention | `static-abi` |
+| Memory safety | guard pages, seccomp sandbox, fuzzing |
+| Structured control flow | `dag`, `ghidra` |
+| Interfaces | `SPEC.md`, `contract.json`, read-only lower-rung modules |
+| "It compiles, so it fits" | `differential`, `scenarios`, `tla-trace` |
+
+A language stops bad code before it exists. These gates catch it after, and show the model a counterexample. We want to know if that is enough.
 
 ## Goals
 
 - Measure if Claude Opus 5.5 can go from a prompt to correct, working assembly.
 - Find the size or difficulty where it starts to fail.
+- Find what gives an agent a pit of success without a programming language.
 - Measure which tool catches which bug. A tool that catches nothing is also a result.
 - Make every result possible to repeat, with scripts, specs and raw logs.
 
