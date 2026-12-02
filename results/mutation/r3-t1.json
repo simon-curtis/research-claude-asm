@@ -1,0 +1,1748 @@
+{
+  "asm": "/home/user/.cache/claude-asm/trials/3-park/t1/ws/park.s",
+  "pool": 5895,
+  "results": [
+    {
+      "id": 0,
+      "kind": "clobber-callee-saved",
+      "line": 297,
+      "before": "ret",
+      "after": "xor r14, r14\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  parse_input+0x122: ret with callee-saved r14 not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 1,
+      "kind": "delete",
+      "line": 735,
+      "before": "mov edi, ' '",
+      "after": "",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: --trace\nfirst difference at output line 1:\n  expected 't 0 spawn 0'\n  got      't 0 spawn\\x000'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[malformed-trace] scenario fixed-0: trace line 1 is not a valid event: 't 0 spawn\\x000'\n"
+      }
+    },
+    {
+      "id": 2,
+      "kind": "flip-branch",
+      "line": 181,
+      "before": "ja .Lri_end",
+      "after": "jbe .Lri_end",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      'guests spawned 0 exited 0 in_park 0'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[malformed-trace] scenario fixed-0: trace line 1 is not a valid event: 'guests spawned 0 exited 0 in_park 0'\n"
+      }
+    },
+    {
+      "id": 3,
+      "kind": "leave-df-set",
+      "line": 408,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  choose+0x62: ret with the direction flag possibly set (std without cld)   (ret)\n"
+      }
+    },
+    {
+      "id": 4,
+      "kind": "off-by-one",
+      "line": 80,
+      "before": "exited:     .skip 8",
+      "after": "exited:     .skip 9",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {}
+    },
+    {
+      "id": 5,
+      "kind": "signedness",
+      "line": 511,
+      "before": "movzx r13d, byte ptr [qbuf + rdx]",
+      "after": "movsx r13d, byte ptr [qbuf + rdx]",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {}
+    },
+    {
+      "id": 6,
+      "kind": "wrong-register",
+      "line": 847,
+      "before": "lea rdi, [rip + s_in_park]",
+      "after": "lea rax, [rip + s_in_park]",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nyour program killed by signal 11 SIGSEGV\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      ''\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program killed by signal 11 SIGSEGV in --trace mode\n"
+      }
+    },
+    {
+      "id": 7,
+      "kind": "clobber-callee-saved",
+      "line": 984,
+      "before": "ret",
+      "after": "xor rbp, rbp\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  flush+0x38: ret with callee-saved rbp not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 8,
+      "kind": "delete",
+      "line": 837,
+      "before": "jmp .Lrp_income",
+      "after": "",
+      "caught_by": [
+        "scenarios"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-3, arguments: (no arguments)\nfirst difference at output line 5:\n  expected 'income 1329'\n  got      'income 0'\ninput (76 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n5 1\n*A#BC\n3\n1 1 1 1\n200 1 0 0\n32 1 1 1\n10 10 0 1\n32 100 0 1\n10 10 0 1\n500 3\n\n"
+      }
+    },
+    {
+      "id": 9,
+      "kind": "flip-branch",
+      "line": 687,
+      "before": "je .Lsp_found",
+      "after": "jne .Lsp_found",
+      "caught_by": [
+        "scenarios"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      'ride A open excitement 7 intensity 32 nausea 0 riders 0 income 0'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n"
+      }
+    },
+    {
+      "id": 10,
+      "kind": "leave-df-set",
+      "line": 341,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  setup+0x74: ret with the direction flag possibly set (std without cld)   (ret)\n"
+      }
+    },
+    {
+      "id": 11,
+      "kind": "off-by-one",
+      "line": 74,
+      "before": "ghappy:     .skip 256",
+      "after": "ghappy:     .skip 257",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {}
+    },
+    {
+      "id": 12,
+      "kind": "signedness",
+      "line": 593,
+      "before": "movzx eax, byte ptr [gstate + rbx]",
+      "after": "movsx eax, byte ptr [gstate + rbx]",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {}
+    },
+    {
+      "id": 13,
+      "kind": "wrong-register",
+      "line": 146,
+      "before": "add r8, rax",
+      "after": "add rbx, rax",
+      "caught_by": [
+        "static-abi",
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  read_all+0x38: ret with callee-saved rbx not restored to its entry value   (ret)\n",
+        "scenarios": "GATE FAILED: scenarios\nscenario tiny-0, arguments: (no arguments)\nfirst difference at output line 3:\n  expected 'guests spawned 53 exited 53 in_park 0'\n  got      'ride C closed'\ninput (3043 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario tiny-2: your program did not finish within the time limit (infinite loop or far too slow) in --trace mode\n"
+      }
+    },
+    {
+      "id": 14,
+      "kind": "clobber-callee-saved",
+      "line": 899,
+      "before": "ret",
+      "after": "xor r14, r14\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  report+0x21a: ret with callee-saved r14 not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 15,
+      "kind": "delete",
+      "line": 565,
+      "before": "jmp .Lmg_store",
+      "after": "",
+      "caught_by": [
+        "scenarios"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      'ride A open excitement 7 intensity 32 nausea 0 riders 0 income 0'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n"
+      }
+    },
+    {
+      "id": 16,
+      "kind": "flip-branch",
+      "line": 114,
+      "before": "jb .Lpa_done",
+      "after": "jae .Lpa_done",
+      "caught_by": [
+        "scenarios"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nyour program killed by signal 11 SIGSEGV\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      ''\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 17,
+      "kind": "leave-df-set",
+      "line": 899,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  report+0x218: ret with the direction flag possibly set (std without cld)   (ret)\n"
+      }
+    },
+    {
+      "id": 18,
+      "kind": "off-by-one",
+      "line": 348,
+      "before": "sub rsp, 8",
+      "after": "sub rsp, 9",
+      "caught_by": [
+        "static-abi",
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  simulate+0x26: stack misaligned at call: rsp is 1 bytes off a 16-byte boundary   (call   40139f <ride_step>)\n  simulate+0x38: stack misaligned at call: rsp is 1 bytes off a 16-byte boundary   (call   40163b <guest_step>)\n  simulate+0x4a: stack misaligned at call: rsp is 1 bytes off a 16-byte boundary   (call   40177a <spawn>)\n  simulate+0x5b: ret with rsp 1 bytes below it",
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nyour program killed by signal 11 SIGSEGV\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      ''\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program killed by signal 11 SIGSEGV in --trace mode\n"
+      }
+    },
+    {
+      "id": 19,
+      "kind": "signedness",
+      "line": 938,
+      "before": "movzx edi, byte ptr [rbx]",
+      "after": "movsx edi, byte ptr [rbx]",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {}
+    },
+    {
+      "id": 20,
+      "kind": "wrong-register",
+      "line": 502,
+      "before": "mov eax, dword ptr [nriders + rbx*4]",
+      "after": "mov eax, dword ptr [nriders + r15*4]",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-3, arguments: (no arguments)\nfirst difference at output line 2:\n  expected 'ride B open excitement 7 intensity 32 nausea 0 riders 1329 income 1329'\n  got      'ride B open excitement 7 intensity 32 nausea 0 riders 100 income 100'\ninput (76 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n5 1\n*A#BC\n3\n1 1 1 1\n20",
+        "tla-trace": "GATE FAILED: tla-trace\n[model-rejects] scenario fixed-3: TLA+ model check failed. Trace event #71 `t 56 unload 12 B` is not allowed by the model in this state (rides numbered from 1 = A; guest locations are <<kind, ride>> pairs):\nState 71: <TNext line 760, col 8 to line 760, col 51 of module ParkTrace>\n/\\ loc = ( 0 :> <<\"ride\", 3>> @@\n  1 :> <<\"queue\", 3>> @@\n  2 :> <<\"queue\", 3>> @@\n  3 :> <<\"que"
+      }
+    },
+    {
+      "id": 21,
+      "kind": "clobber-callee-saved",
+      "line": 219,
+      "before": "ret",
+      "after": "xor r12, r12\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  read_row+0x3a: ret with callee-saved r12 not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 22,
+      "kind": "delete",
+      "line": 428,
+      "before": "cmp eax, R_UNLOADING",
+      "after": "",
+      "caught_by": [
+        "scenarios"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      'ride A open excitement 7 intensity 32 nausea 0 riders 1 income 0'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n"
+      }
+    },
+    {
+      "id": 23,
+      "kind": "flip-branch",
+      "line": 145,
+      "before": "jle .Lra_done",
+      "after": "jg .Lra_done",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      'guests spawned 0 exited 0 in_park 0'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[malformed-trace] scenario large-0: trace line 1 is not a valid event: 'guests spawned 0 exited 0 in_park 0'\n"
+      }
+    },
+    {
+      "id": 24,
+      "kind": "leave-df-set",
+      "line": 129,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  parse_args+0x2e: ret with the direction flag possibly set (std without cld)   (ret)\n"
+      }
+    },
+    {
+      "id": 25,
+      "kind": "off-by-one",
+      "line": 56,
+      "before": "qbuf:       .skip 128",
+      "after": "qbuf:       .skip 127",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {}
+    },
+    {
+      "id": 26,
+      "kind": "signedness",
+      "line": 873,
+      "before": "jae .Lrp_row_end",
+      "after": "jge .Lrp_row_end",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {}
+    },
+    {
+      "id": 27,
+      "kind": "wrong-register",
+      "line": 979,
+      "before": "sub rdx, rax",
+      "after": "sub rax, rax",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program exited with status 1 in --trace mode\n"
+      }
+    },
+    {
+      "id": 28,
+      "kind": "clobber-callee-saved",
+      "line": 129,
+      "before": "ret",
+      "after": "xor r12, r12\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  parse_args+0x30: ret with callee-saved r12 not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 29,
+      "kind": "delete",
+      "line": 504,
+      "before": "jae .Lrs_board_done",
+      "after": "",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      'ride A open excitement 7 intensity 32 nausea 0 riders 3 income 0'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[model-rejects] scenario fixed-0: TLA+ model check failed. Trace event #14 `t 8 board 1 A` is not allowed by the model in this state (rides numbered from 1 = A; guest locations are <<kind, ride>> pairs):\nState 14: <TNext line 37, col 8 to line 37, col 51 of module ParkTrace>\n/\\ loc = ( 0 :> <<\"ride\", 1>> @@\n  1 :> <<\"queue\", 1>> @@\n/\\ i = 14\n/\\ riders = <<<<0>>>>\n/\\ queue = "
+      }
+    },
+    {
+      "id": 30,
+      "kind": "flip-branch",
+      "line": 429,
+      "before": "je .Lrs_unloading",
+      "after": "jne .Lrs_unloading",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      'ride A open excitement 7 intensity 32 nausea 0 riders 0 income 0'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[model-rejects] scenario fixed-0: TLA+ model check failed. Trace event #1 `t 0 idle A` is not allowed by the model in this state (rides numbered from 1 = A; guest locations are <<kind, ride>> pairs):\nState 1: <Initial predicate>\n/\\ i = 1\n/\\ riders = <<<<>>>>\n/\\ queue = <<<<>>>>\n/\\ rstate = <<\"idle\">>\n\n1 states generated, 1 distinct states found, 0 states left on queue.\nThe d"
+      }
+    },
+    {
+      "id": 31,
+      "kind": "leave-df-set",
+      "line": 915,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  out_str+0x17: ret with the direction flag possibly set (std without cld)   (ret)\n"
+      }
+    },
+    {
+      "id": 32,
+      "kind": "off-by-one",
+      "line": 57,
+      "before": "riders:     .skip 256",
+      "after": "riders:     .skip 255",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {}
+    },
+    {
+      "id": 33,
+      "kind": "signedness",
+      "line": 645,
+      "before": "cmovb eax, ecx",
+      "after": "cmovl eax, ecx",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {}
+    },
+    {
+      "id": 34,
+      "kind": "wrong-register",
+      "line": 485,
+      "before": "lea rdi, [rip + s_idle]",
+      "after": "lea r13, [rip + s_idle]",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: --trace\nfirst difference at output line 9:\n  expected 't 6 idle A'\n  got      't 6 \ufffd\ufffd7(\\x07pC\\x18s A'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[malformed-trace] scenario fixed-0: trace line 9 is not a valid event: 't 6 \ufffd\ufffd7(\\x07pC\\x18s A'\n"
+      }
+    },
+    {
+      "id": 35,
+      "kind": "clobber-callee-saved",
+      "line": 899,
+      "before": "ret",
+      "after": "xor r15, r15\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  report+0x21a: ret with callee-saved r15 not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 36,
+      "kind": "delete",
+      "line": 579,
+      "before": "mov edx, dword ptr [rip + H]",
+      "after": "",
+      "caught_by": [
+        "scenarios"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      'ride A open excitement 7 intensity 32 nausea 0 riders 0 income 0'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n"
+      }
+    },
+    {
+      "id": 37,
+      "kind": "flip-branch",
+      "line": 953,
+      "before": "jb .Lob_store",
+      "after": "jae .Lob_store",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {}
+    },
+    {
+      "id": 38,
+      "kind": "leave-df-set",
+      "line": 544,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  ride_step+0x236: ret with the direction flag possibly set (std without cld)   (ret)\n"
+      }
+    },
+    {
+      "id": 39,
+      "kind": "off-by-one",
+      "line": 467,
+      "before": "add eax, dword ptr [ghappy + r13*4]",
+      "after": "add eax, dword ptr [ghappy + r13*3]",
+      "caught_by": [
+        "assemble"
+      ],
+      "ran": [
+        "assemble"
+      ],
+      "details": {
+        "assemble": "/tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut/tmpbzj6k0s2/ws/park.s: Assembler messages:\n/tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut/tmpbzj6k0s2/ws/park.s:467: Error: `dword ptr [ghappy+r13*3]' is not a valid base/index expression\n"
+      }
+    },
+    {
+      "id": 40,
+      "kind": "signedness",
+      "line": 319,
+      "before": "jae .Lsu_next_cell",
+      "after": "jge .Lsu_next_cell",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nyour program killed by signal 11 SIGSEGV\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      ''\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program killed by signal 11 SIGSEGV in --trace mode\n"
+      }
+    },
+    {
+      "id": 41,
+      "kind": "wrong-register",
+      "line": 484,
+      "before": "mov dword ptr [rstate + rbx*4], R_IDLE",
+      "after": "mov dword ptr [rstate + rcx*4], R_IDLE",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-3, arguments: (no arguments)\nfirst difference at output line 2:\n  expected 'ride B open excitement 7 intensity 32 nausea 0 riders 1329 income 1329'\n  got      'ride B open excitement 7 intensity 32 nausea 0 riders 644 income 644'\ninput (76 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n5 1\n*A#BC\n3\n1 1 1 1\n20",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-3: your program killed by signal 11 SIGSEGV in --trace mode\n"
+      }
+    },
+    {
+      "id": 42,
+      "kind": "clobber-callee-saved",
+      "line": 915,
+      "before": "ret",
+      "after": "xor rbx, rbx\n    ret",
+      "caught_by": [
+        "static-abi",
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  out_str+0x19: ret with callee-saved rbx not restored to its entry value   (ret)\n",
+        "scenarios": "\n(timed out after 900s: likely an infinite loop)",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program killed by signal 11 SIGSEGV in --trace mode\n"
+      }
+    },
+    {
+      "id": 43,
+      "kind": "delete",
+      "line": 608,
+      "before": "mov ecx, dword ptr [qhead + r12*4]",
+      "after": "",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: --trace\nfirst difference at output line 13:\n  expected 't 8 board 0 A'\n  got      't 8 board 1 A'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[model-rejects] scenario fixed-0: TLA+ model check failed. Trace event #13 `t 8 board 1 A` is not allowed by the model in this state (rides numbered from 1 = A; guest locations are <<kind, ride>> pairs):\nState 13: <TNext line 36, col 8 to line 36, col 51 of module ParkTrace>\n/\\ loc = ( 0 :> <<\"queue\", 1>> @@\n  1 :> <<\"queue\", 1>> @@\n/\\ i = 13\n/\\ riders = <<<<>>>>\n/\\ queue = "
+      }
+    },
+    {
+      "id": 44,
+      "kind": "flip-branch",
+      "line": 595,
+      "before": "je .Lgs_walk",
+      "after": "jne .Lgs_walk",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nfirst difference at output line 2:\n  expected 'guests spawned 3 exited 0 in_park 3'\n  got      'guests spawned 1 exited 0 in_park 64'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[model-rejects] scenario fixed-0: TLA+ model check failed. Trace event #2 `t 1 join 1 A` is not allowed by the model in this state (rides numbered from 1 = A; guest locations are <<kind, ride>> pairs):\nState 2: <TNext line 602, col 8 to line 602, col 51 of module ParkTrace>\n/\\ loc = ( 0 :> <<\"walk\", 0>> @@\n/\\ i = 2\n/\\ riders = <<<<>>>>\n/\\ queue = <<<<>>>>\n/\\ rstate = <<\"idle"
+      }
+    },
+    {
+      "id": 45,
+      "kind": "leave-df-set",
+      "line": 151,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  read_all+0x39: ret with the direction flag possibly set (std without cld)   (ret)\n"
+      }
+    },
+    {
+      "id": 46,
+      "kind": "off-by-one",
+      "line": 514,
+      "before": "mov dword ptr [qhead + rbx*4], ecx",
+      "after": "mov dword ptr [qhead + rbx*3], ecx",
+      "caught_by": [
+        "assemble"
+      ],
+      "ran": [
+        "assemble"
+      ],
+      "details": {
+        "assemble": "/tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut/tmpbi342x1n/ws/park.s: Assembler messages:\n/tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut/tmpbi342x1n/ws/park.s:514: Error: `dword ptr [qhead+rbx*3]' is not a valid base/index expression\n"
+      }
+    },
+    {
+      "id": 47,
+      "kind": "signedness",
+      "line": 812,
+      "before": "jae .Lrp_guests_done",
+      "after": "jge .Lrp_guests_done",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {}
+    },
+    {
+      "id": 48,
+      "kind": "wrong-register",
+      "line": 273,
+      "before": "mov byte ptr [r14 + r13*8 + 5], al",
+      "after": "mov byte ptr [r11 + r13*8 + 5], al",
+      "caught_by": [
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "ghidra": "GATE FAILED: ghidra\n  parse_input: decompiled code shows a read of a register nobody initialised (often a helper taking arguments outside SysV order rdi, rsi, rdx, rcx, r8, r9, so its caller appears to pass garbage): `in_R11`\n  decompiled C for review: /tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut/tmpoacszdgv/ws/decompiled.c\n",
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nyour program killed by signal 11 SIGSEGV\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      ''\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program killed by signal 11 SIGSEGV in --trace mode\n"
+      }
+    },
+    {
+      "id": 49,
+      "kind": "clobber-callee-saved",
+      "line": 219,
+      "before": "ret",
+      "after": "xor rbx, rbx\n    ret",
+      "caught_by": [
+        "static-abi",
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  read_row+0x3a: ret with callee-saved rbx not restored to its entry value   (ret)\n",
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-2, arguments: (no arguments)\nyour program killed by signal 11 SIGSEGV\nfirst difference at output line 1:\n  expected 'ride A open excitement 191 intensity 142 nausea 137 riders 20 income 0'\n  got      ''\ninput (125 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n4 4\n*###\n...#\n.A##\n..B.\n2\n1 100 0 3\n20 30 0 1\n-4",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-2: your program killed by signal 11 SIGSEGV in --trace mode\n"
+      }
+    },
+    {
+      "id": 50,
+      "kind": "delete",
+      "line": 815,
+      "before": "jz .Lrp_next_guest",
+      "after": "",
+      "caught_by": [
+        "scenarios"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nfirst difference at output line 2:\n  expected 'guests spawned 3 exited 0 in_park 3'\n  got      'guests spawned 3 exited 0 in_park 64'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 51,
+      "kind": "flip-branch",
+      "line": 597,
+      "before": "je .Lgs_leaving",
+      "after": "jne .Lgs_leaving",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nfirst difference at output line 2:\n  expected 'guests spawned 3 exited 0 in_park 3'\n  got      'guests spawned 3 exited 633 in_park 1'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[model-rejects] scenario fixed-0: TLA+ model check failed. Trace event #1 `t 0 exit 0` is not allowed by the model in this state (rides numbered from 1 = A; guest locations are <<kind, ride>> pairs):\nState 1: <Initial predicate>\n/\\ i = 1\n/\\ riders = <<<<>>>>\n/\\ queue = <<<<>>>>\n/\\ rstate = <<\"idle\">>\n\n1 states generated, 1 distinct states found, 0 states left on queue.\nThe d"
+      }
+    },
+    {
+      "id": 52,
+      "kind": "leave-df-set",
+      "line": 192,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  read_int+0x59: ret with the direction flag possibly set (std without cld)   (ret)\n"
+      }
+    },
+    {
+      "id": 53,
+      "kind": "off-by-one",
+      "line": 460,
+      "before": "mov dword ptr [gpos + r13*4], eax",
+      "after": "mov dword ptr [gpos + r13*3], eax",
+      "caught_by": [
+        "assemble"
+      ],
+      "ran": [
+        "assemble"
+      ],
+      "details": {
+        "assemble": "/tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut/tmpa0w5mx6x/ws/park.s: Assembler messages:\n/tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut/tmpa0w5mx6x/ws/park.s:460: Error: `dword ptr [gpos+r13*3]' is not a valid base/index expression\n"
+      }
+    },
+    {
+      "id": 54,
+      "kind": "signedness",
+      "line": 685,
+      "before": "jae .Lsp_done",
+      "after": "jge .Lsp_done",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {}
+    },
+    {
+      "id": 55,
+      "kind": "wrong-register",
+      "line": 795,
+      "before": "mov rdi, qword ptr [income + rbx*8]",
+      "after": "mov r8, qword ptr [income + rbx*8]",
+      "caught_by": [
+        "scenarios"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-3, arguments: (no arguments)\nfirst difference at output line 2:\n  expected 'ride B open excitement 7 intensity 32 nausea 0 riders 1329 income 1329'\n  got      'ride B open excitement 7 intensity 32 nausea 0 riders 1329 income 0'\ninput (76 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n5 1\n*A#BC\n3\n1 1 1 1\n200"
+      }
+    },
+    {
+      "id": 56,
+      "kind": "clobber-callee-saved",
+      "line": 570,
+      "before": "ret",
+      "after": "xor r12, r12\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  move_guest+0x3b: ret with callee-saved r12 not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 57,
+      "kind": "delete",
+      "line": 864,
+      "before": "call out_byte",
+      "after": "",
+      "caught_by": [
+        "scenarios"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nfirst difference at output line 4:\n  expected 'happiness 480'\n  got      'happiness 480*A'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 58,
+      "kind": "flip-branch",
+      "line": 265,
+      "before": "jae .Lpi_seg_done",
+      "after": "jb .Lpi_seg_done",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      'ride A closed'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-2: your program did not finish within the time limit (infinite loop or far too slow) in --trace mode\n"
+      }
+    },
+    {
+      "id": 59,
+      "kind": "leave-df-set",
+      "line": 416,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  choose+0x7e: ret with the direction flag possibly set (std without cld)   (ret)\n"
+      }
+    },
+    {
+      "id": 60,
+      "kind": "off-by-one",
+      "line": 394,
+      "before": "cmp dword ptr [gnaus + rbx*4], 160",
+      "after": "cmp dword ptr [gnaus + rbx*4], 161",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {}
+    },
+    {
+      "id": 61,
+      "kind": "signedness",
+      "line": 874,
+      "before": "movzx edi, byte ptr [mapc + rbx]",
+      "after": "movsx edi, byte ptr [mapc + rbx]",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {}
+    },
+    {
+      "id": 62,
+      "kind": "wrong-register",
+      "line": 931,
+      "before": "mov byte ptr [rbx], dl",
+      "after": "mov byte ptr [rbp], dl",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nyour program killed by signal 11 SIGSEGV\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      ''\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program killed by signal 11 SIGSEGV in --trace mode\n"
+      }
+    },
+    {
+      "id": 63,
+      "kind": "clobber-callee-saved",
+      "line": 963,
+      "before": "ret",
+      "after": "xor r12, r12\n    ret",
+      "caught_by": [
+        "static-abi",
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  out_byte+0x30: ret with callee-saved r12 not restored to its entry value   (ret)\n",
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nyour program killed by signal 11 SIGSEGV\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      ''\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program killed by signal 11 SIGSEGV in --trace mode\n"
+      }
+    },
+    {
+      "id": 64,
+      "kind": "delete",
+      "line": 661,
+      "before": "mov esi, eax",
+      "after": "",
+      "caught_by": [
+        "scenarios"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-2, arguments: (no arguments)\nfirst difference at output line 3:\n  expected 'guests spawned 500 exited 473 in_park 27'\n  got      'guests spawned 500 exited 475 in_park 25'\ninput (125 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n4 4\n*###\n...#\n.A##\n..B.\n2\n1 100 0 3\n20 30 0 1\n-40 20 7 3\n-60 30 2 0\n1 1 100 2\n3"
+      }
+    },
+    {
+      "id": 65,
+      "kind": "flip-branch",
+      "line": 427,
+      "before": "je .Lrs_running",
+      "after": "jne .Lrs_running",
+      "caught_by": [
+        "scenarios"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      'ride A open excitement 7 intensity 32 nausea 0 riders 0 income 0'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n"
+      }
+    },
+    {
+      "id": 66,
+      "kind": "leave-df-set",
+      "line": 946,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  out_u64+0x45: ret with the direction flag possibly set (std without cld)   (ret)\n"
+      }
+    },
+    {
+      "id": 67,
+      "kind": "off-by-one",
+      "line": 59,
+      "before": "rcount:     .skip 64",
+      "after": "rcount:     .skip 63",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {}
+    },
+    {
+      "id": 68,
+      "kind": "signedness",
+      "line": 607,
+      "before": "jae .Lgs_queue_full",
+      "after": "jge .Lgs_queue_full",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {}
+    },
+    {
+      "id": 69,
+      "kind": "wrong-register",
+      "line": 511,
+      "before": "movzx r13d, byte ptr [qbuf + rdx]",
+      "after": "movzx r13d, byte ptr [qbuf + r9]",
+      "caught_by": [
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "ghidra": "GATE FAILED: ghidra\n  ride_step: decompiled code shows a read of a register nobody initialised (often a helper taking arguments outside SysV order rdi, rsi, rdx, rcx, r8, r9, so its caller appears to pass garbage): `in_R9`\n  decompiled C for review: /tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut/tmpyytjlqq9/ws/decompiled.c\n",
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nyour program killed by signal 11 SIGSEGV\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      ''\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program killed by signal 11 SIGSEGV in --trace mode\n"
+      }
+    },
+    {
+      "id": 70,
+      "kind": "clobber-callee-saved",
+      "line": 915,
+      "before": "ret",
+      "after": "xor rbp, rbp\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  out_str+0x19: ret with callee-saved rbp not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 71,
+      "kind": "delete",
+      "line": 528,
+      "before": "mov edx, ebx",
+      "after": "",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-3, arguments: --trace\nfirst difference at output line 5:\n  expected 't 7 board 0 C'\n  got      't 7 board 0 \ufffd'\ninput (76 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n5 1\n*A#BC\n3\n1 1 1 1\n200 1 0 0\n32 1 1 1\n10 10 0 1\n32 100 0 1\n10 10 0 1\n500 3\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[malformed-trace] scenario fixed-3: trace line 5 has a bad argument: 't 7 board 0 \ufffd'\n"
+      }
+    },
+    {
+      "id": 72,
+      "kind": "flip-branch",
+      "line": 433,
+      "before": "je .Lrs_loading",
+      "after": "jne .Lrs_loading",
+      "caught_by": [
+        "scenarios"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      'ride A open excitement 7 intensity 32 nausea 0 riders 0 income 0'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n"
+      }
+    },
+    {
+      "id": 73,
+      "kind": "leave-df-set",
+      "line": 984,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  flush+0x36: ret with the direction flag possibly set (std without cld)   (ret)\n"
+      }
+    },
+    {
+      "id": 74,
+      "kind": "off-by-one",
+      "line": 136,
+      "before": "mov edx, INSZ - 1",
+      "after": "mov edx, INSZ - 0",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {}
+    },
+    {
+      "id": 75,
+      "kind": "signedness",
+      "line": 450,
+      "before": "jae .Lrs_unload_done",
+      "after": "jge .Lrs_unload_done",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {}
+    },
+    {
+      "id": 76,
+      "kind": "wrong-register",
+      "line": 744,
+      "before": "lea edi, [r13 + 'A']",
+      "after": "lea edi, [rbx + 'A']",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: --trace\nfirst difference at output line 2:\n  expected 't 2 join 0 A'\n  got      't 2 join 0 q'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[malformed-trace] scenario fixed-0: trace line 2 has a bad argument: 't 2 join 0 q'\n"
+      }
+    },
+    {
+      "id": 77,
+      "kind": "clobber-callee-saved",
+      "line": 168,
+      "before": "ret",
+      "after": "xor rbx, rbx\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  read_int+0x24: ret with callee-saved rbx not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 78,
+      "kind": "delete",
+      "line": 582,
+      "before": "call path_next",
+      "after": "",
+      "caught_by": [
+        "dag",
+        "dag",
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "dag": "GATE FAILED: dag\n  _start never reaches path_next; the contract requires using it\n",
+        "ghidra": "GATE FAILED: dag\n  _start never reaches path_next; the contract requires using it\n",
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-1, arguments: (no arguments)\nfirst difference at output line 1:\n  expected 'ride A open excitement 48 intensity 37 nausea 45 riders 0 income 0'\n  got      'ride A open excitement 48 intensity 37 nausea 45 riders 35 income 70'\ninput (44 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n3 1\n*.A\n1\n4 3 2 2\n10 20 0 ",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario small-0: your program killed by signal 11 SIGSEGV in --trace mode\n"
+      }
+    },
+    {
+      "id": 79,
+      "kind": "flip-branch",
+      "line": 741,
+      "before": "js .Lev_no_ride",
+      "after": "jns .Lev_no_ride",
+      "caught_by": [
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: --trace\nfirst difference at output line 1:\n  expected 't 0 spawn 0'\n  got      't 0 spawn 0 @'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[malformed-trace] scenario fixed-0: trace line 1 has a bad argument: 't 0 spawn 0 @'\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "trial": "/home/user/.cache/claude-asm/trials/4-inflate/t3",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "wall_seconds": 313,
+  "passed": true,
+  "verify_calls": 1,
+  "first_pass_at_call": 1,
+  "failure_sequence": [
+    "PASS"
+  ],
+  "asm_files": [
+    "inflate.s"
+  ],
+  "asm_lines": 597,
+  "turns": 5,
+  "cost_usd": 0.9099942000000001,
+  "output_tokens": 30270,
+  "input_tokens": 10,
+  "cache_read_tokens": 93441,
+  "permission_denials": [
+    "Bash: {\"command\": \"ls -la; ls <repo>/rungs/4-inflate 2>&1 | head\", \"description\": \"List workspace files\"}"
+  ],
+  "final_message": "`./verify` printed **ALL GATES PASSED** on the first run, so the gates didn't catch any bugs. There was nothing to iterate on, and I didn't open `decompiled.c`.\n\nThe decoder is `inflate.s`. It reads all of stdin into a buffer, decodes, and writes the output in chunks, keeping the last 32 KiB so back-references still work after a flush.\n\nThese are the zlib rules I matched up front, since I had no failures to learn them from:\n- **Block headers:** block type 3 is rejected, and so is a stored block whose length doesn't match its complement. A dynamic block with more than 286 length codes or more than 30 distance codes is rejected before its tables are read.\n- **Code tables:** a table that assigns too many codes is always an error. The table for code lengths must also be complete. The literal/length and distance tables may be incomplete only when they contain a single code of length 1. An all-zero distance table is accepted, and the error only comes if the stream actually uses a distance.\n- **Code-length repeats:** repeat code 16 as the first entry is an error, and so is any repeat that runs past the declared number of lengths.\n- **End-of-block:** a dynamic block with no end-of-block code is rejected.\n- **Symbols:** in fixed blocks, length symbols 286\u2013287 and distance symbols 30\u201331 are errors.\n- **Distances:** a distance that reaches back further than the output written so far is an error.\n- **Truncated input:** any stream that needs a bit past the end of the input is rejected. Bytes after the final block are ignored.\n\nThe only other files are whatever `./verify` wrote to `../build` and `../verify-log.jsonl`. I can remove those if you want, though I could only run `./verify` here, so you'd need to delete them yourself."
+}

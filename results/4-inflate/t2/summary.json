@@ -1,0 +1,23 @@
+{
+  "trial": "/home/user/.cache/claude-asm/trials/4-inflate/t2",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "wall_seconds": 319,
+  "passed": true,
+  "verify_calls": 1,
+  "first_pass_at_call": 1,
+  "failure_sequence": [
+    "PASS"
+  ],
+  "asm_files": [
+    "inflate.s"
+  ],
+  "asm_lines": 687,
+  "turns": 4,
+  "cost_usd": 0.9125232,
+  "output_tokens": 30633,
+  "input_tokens": 8,
+  "cache_read_tokens": 61146,
+  "permission_denials": [],
+  "final_message": "`./verify` printed **ALL GATES PASSED** on the first run, so the gates didn't catch any bugs. I have no list of fixes to give you.\n\nWhat `inflate.s` does:\n- **Input:** it reads all of stdin into a buffer in `.bss`, looping on short reads. That buffer has 256 bytes of zero padding at the end, so the bit reader can look past the end of the data. It only checks for running out of input in the outer loops. Anything read past the end of the stream makes it invalid, which zlib also reports as an error.\n- **Huffman decoding:** a 10-bit lookup table handles short codes. Longer codes, and entries the table leaves empty, go to a slower decoder that walks the code one bit at a time. That slower decoder also rejects codes that don't exist in incomplete tables.\n- **Matching zlib's rejections:** it rejects what zlib does:\n  - block type 3;\n  - a stored block whose length doesn't match its one's-complement check value;\n  - more than 286 literal/length or 30 distance codes;\n  - code-length codes that are over-full or incomplete;\n  - literal/length and distance codes that are over-full or incomplete, except a single 1-bit code;\n  - a repeat code (16) with no previous length;\n  - a repeat that runs past the declared number of lengths;\n  - a missing end-of-block code;\n  - symbols 286/287 and distances 30/31 in fixed blocks;\n  - distances further back than the output written so far.\n- **Output:** it buffers the output and writes it all at exit. If the buffer (about 32 MiB) fills up, it writes it out and keeps the last 32 KiB as history, so it still works on output larger than the spec's limit.\n\nI only skimmed `decompiled.c`, since nothing failed. If you want to tidy up, `./verify` left `decompiled.c` in the workspace and build files in `../build`. I can't delete them myself because `./verify` is the only command I'm allowed to run."
+}
