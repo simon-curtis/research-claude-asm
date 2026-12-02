@@ -133,14 +133,120 @@ results/                 sources, logs, summaries and transcripts from each tria
 
 ## Run it yourself
 
-You need Linux x86-64, `clang`, GNU binutils, Python 3, Lean 4 (through `elan`) and the `claude` CLI.
+You can do three things with this repository:
+
+- check the assembly that we already collected
+- check the checkers
+- run new trials with your own Claude account
+
+Run all commands from the repository root.
+
+### What you need
+
+| Tool | Why |
+|---|---|
+| Linux on x86-64 | The programs use Linux syscalls. The sandbox uses seccomp. |
+| GNU binutils (`as`, `ld`, `objdump`) | Assemble, link and disassemble the model's code. |
+| `clang` with libFuzzer (`-fsanitize=fuzzer`) | Build the hidden references, the test harness and the fuzzers. Most distro `clang` packages include libFuzzer. |
+| Python 3 (we use 3.14) | Runs the gates. Rung 4 uses Python's built-in `zlib` module as its reference. |
+| Lean 4 through [`elan`](https://github.com/leanprover/elan) | Only for `check_specs.sh`. |
+| `curl`, `unzip`, `sha256sum` | Only for `bootstrap.sh`. |
+| [`claude` CLI](https://docs.claude.com/en/docs/claude-code), signed in | Only for new trials. |
+
+### Step 1: get the big tools
 
 ```sh
-./scripts/bootstrap.sh                   # get JDK 25, Ghidra 12.2 and TLA+ tools into tools/
-./scripts/check_specs.sh                 # check the Lean proofs, the reference code and the TLA+ model
-./scripts/trial.sh rungs/1-kernels t1    # run one trial
-python3 scripts/attribute.py rungs/3-park ~/.cache/claude-asm/trials/3-park/t1
-python3 scripts/mutate.py --rung rungs/1-kernels --asm <passing.s> --out mut.json
+./scripts/bootstrap.sh
 ```
 
-A trial uses your Claude plan. Rungs 1 and 2 take about two minutes each. Rungs 3 and 4 take about five to six.
+This downloads JDK 25, Ghidra 12.2 and the TLA+ tools into `tools/`. Git ignores that folder. The script checks the Ghidra download against a SHA-256 hash. You can run it again at any time. It skips what is already there.
+
+### Step 2: check the assembly we already collected
+
+Each folder in `results/<rung>/<trial>/` holds the model's final assembly file, for example `results/1-kernels/t1/kernels.s`. To run every gate on it again, copy the file into an empty folder and point `verify.py` at that folder:
+
+```sh
+mkdir -p /tmp/ws && cp results/1-kernels/t1/kernels.s /tmp/ws/
+python3 scripts/verify.py --rung rungs/1-kernels --ws /tmp/ws --build /tmp/build
+```
+
+- `--rung` is the rung folder. It holds the spec, the contract and the hidden gates.
+- `--ws` is the folder that holds your assembly. Use the file name that `rungs/<rung>/contract.json` asks for: `kernels.s`, `path.s`, `park.s` or `inflate.s`.
+- `--build` is a scratch folder for objects and binaries.
+
+The last line is `ALL GATES PASSED` when every gate passes. If a gate fails, you get its name and a counterexample. Some options help:
+
+- `--all` runs every gate, even after one fails.
+- `--no-ghidra` skips the slow Ghidra gate.
+- `--fuzz-seconds N` changes how long libFuzzer runs. The default is 30.
+
+Rung 3 links the rung 1 and 2 modules from `rungs/3-park/given/`. You do not copy those files yourself.
+
+You can also give `verify.py` your own hand-written assembly. That is the most direct way to see the gates at work.
+
+### Step 3: check the checkers
+
+```sh
+./scripts/check_specs.sh
+```
+
+This needs no assembly. It does three things:
+
+1. It builds the Lean proofs for rung 1. It then compares the Lean model with the C reference on 25,004 cases.
+2. It runs the TLC model checker on the rung 3 park model. It prints `No error has been found` and a state count.
+3. It runs the C reference simulator, and checks that its traces are legal steps in the TLA+ model.
+
+### Step 4: run a new trial
+
+```sh
+./scripts/trial.sh rungs/1-kernels my-first-trial
+```
+
+The arguments are `<rung folder> <trial name> [model] [effort]`. The model is `claude-opus-5-5` by default and the effort is `high`. The trial name must be new.
+
+The script makes a workspace, starts a headless `claude` session in it and waits until the session ends. It then runs every gate one more time on the final code. It writes all output to `~/.cache/claude-asm/trials/<rung>/<trial name>/`:
+
+| File | What it holds |
+|---|---|
+| `ws/` | The workspace the model saw, with its assembly |
+| `transcript.jsonl` | The full session, as stream-json |
+| `verify-log.jsonl` | One line for each `./verify` call: which gates passed and failed |
+| `snapshots/NNN/` | A copy of the source at each `./verify` call |
+| `final.txt` | The final gate run |
+| `summary.json` | Pass or fail, `./verify` calls, time, lines of assembly and token use |
+
+Two environment variables change the defaults:
+
+- `CLAUDE_ASM_TRIALS` sets a different trials folder.
+- `CLAUDE_ASM_TIMEOUT` sets a time limit for a session. The default is `3h`.
+
+A trial uses your Claude plan or API key. Rungs 1 and 2 take about two minutes each. Rungs 3 and 4 take about five to six.
+
+### Step 5: replay a trial
+
+```sh
+python3 scripts/attribute.py rungs/3-park ~/.cache/claude-asm/trials/3-park/my-first-trial
+```
+
+During a trial, `./verify` stops at the first failed gate. So the log does not show whether a later gate would also catch the same bug. This script runs every gate on every snapshot. It prints a table with one row for each `./verify` call, and writes `attribution.json` into the trial folder.
+
+### Step 6: seed bugs on purpose
+
+```sh
+python3 scripts/mutate.py --rung rungs/1-kernels --asm results/1-kernels/t1/kernels.s --out /tmp/mut.json
+```
+
+- `--asm` must be an assembly file that passes every gate. Any final file in `results/` will do.
+- The script makes 60 copies of the file (change this with `--count`). Each copy has one small bug, for example a flipped branch, a signed or unsigned swap, or a missing register restore.
+- It runs all gates on each copy. It then prints how many bugs the gates caught, which gate caught each one, and which bugs survived.
+- `--out` is the JSON file for the full results.
+
+A surviving bug is not always a miss. Some changes do not change behaviour, for example a flipped branch that can never be taken. Check each survivor by hand before you call it a gap.
+
+### Step 7: collect your results
+
+```sh
+./scripts/collect.sh
+```
+
+This replaces `results/` with copies from your trials folder. It then runs `scripts/scrub.sh`, which changes your home folder, this repository's path and your user name into generic values. So you can share the files safely.
