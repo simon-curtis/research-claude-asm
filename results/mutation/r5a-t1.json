@@ -1,0 +1,1428 @@
+{
+  "asm": "/home/user/.cache/claude-asm/trials/5a-render/t1/ws/render.s",
+  "pool": 3273,
+  "results": [
+    {
+      "id": 0,
+      "kind": "clobber-callee-saved",
+      "line": 94,
+      "before": "ret",
+      "after": "xor r12, r12\n    ret",
+      "caught_by": [
+        "static-abi",
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  vspan+0x3a: ret with callee-saved r12 not restored to its entry value   (ret)\n",
+        "differential": "GATE FAILED: differential\n422 pixels differ. First at (x=6, y=196): expected rgb(28,30,46), got rgb(169,60,105)\nview: w=1 h=1 cam=(-312,-184) tick=1234567890 rides=1 ride_state=[2 0 0 0 0 0 0 0]\nmap:\nA\nguests (slot:pos/state): 5:0/3\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n10890 pixels differ. First at (x=6, y=233): expected rgb(28,30,46), got rgb(169,60,105)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29"
+      }
+    },
+    {
+      "id": 1,
+      "kind": "delete",
+      "line": 392,
+      "before": "mov edx, [rsp + 12]",
+      "after": "",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n176 pixels differ. First at (x=312, y=201): expected rgb(169,60,105), got rgb(28,30,46)\nview: w=1 h=1 cam=(-312,-184) tick=1234567890 rides=1 ride_state=[2 0 0 0 0 0 0 0]\nmap:\nA\nguests (slot:pos/state): 5:0/3\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n8996 pixels differ. First at (x=294, y=238): expected rgb(169,60,105), got rgb(28,30,46)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 2"
+      }
+    },
+    {
+      "id": 2,
+      "kind": "flip-branch",
+      "line": 59,
+      "before": "jae .Lspan_next",
+      "after": "jb .Lspan_next",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n128 pixels differ. First at (x=4, y=4): expected rgb(240,240,240), got rgb(28,30,46)\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n27573 pixels differ. First at (x=4, y=4): expected rgb(240,240,240), got rgb(28,30,46)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:"
+      }
+    },
+    {
+      "id": 3,
+      "kind": "leave-df-set",
+      "line": 128,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  diamond+0x4f: ret with the direction flag possibly set (std without cld)   (ret)\n",
+        "differential": "GATE FAILED: runtime-abi\nrender_frame returned with the direction flag set\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\n",
+        "fuzz": "GATE FAILED: runtime-abi\nrender_frame returned with the direction flag set\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:343/3 30:250/3 31:350/2 32:268/4 33:15"
+      }
+    },
+    {
+      "id": 4,
+      "kind": "off-by-one",
+      "line": 7,
+      "before": "col_top:    .byte 3,3,2,2,1,1,0,0,0,0,1,1,2,2,3,3",
+      "after": "col_top:    .byte 3,3,2,2,1,1,0,0,0,0,1,1,2,2,4,3",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {}
+    },
+    {
+      "id": 5,
+      "kind": "signedness",
+      "line": 377,
+      "before": "shr ecx, 2",
+      "after": "sar ecx, 2",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {}
+    },
+    {
+      "id": 6,
+      "kind": "wrong-register",
+      "line": 294,
+      "before": "lea eax, [rax + rcx - 2]",
+      "after": "lea eax, [r11 + rcx - 2]",
+      "caught_by": [
+        "differential",
+        "ghidra"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "\n(timed out after 300s: likely an infinite loop)",
+        "ghidra": "GATE FAILED: ghidra\n  render_frame: decompiled code shows a read of a register nobody initialised (often a helper taking arguments outside SysV order rdi, rsi, rdx, rcx, r8, r9, so its caller appears to pass garbage): `in_R11D`\n  decompiled C for review: /tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut5a/tmpp_dkv4bd/ws/decompiled.c\n"
+      }
+    },
+    {
+      "id": 7,
+      "kind": "clobber-callee-saved",
+      "line": 265,
+      "before": "ret",
+      "after": "xor rbp, rbp\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  glyph+0x98: ret with callee-saved rbp not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 8,
+      "kind": "delete",
+      "line": 444,
+      "before": "mov [rsp + rcx + 24], dl",
+      "after": "",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n32 pixels differ. First at (x=6, y=4): expected rgb(240,240,240), got rgb(28,30,46)\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n120 pixels differ. First at (x=6, y=4): expected rgb(28,30,46), got rgb(240,240,240)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:34"
+      }
+    },
+    {
+      "id": 9,
+      "kind": "flip-branch",
+      "line": 290,
+      "before": "jnz .Lsky",
+      "after": "jz .Lsky",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n255871 pixels differ. First at (x=1, y=0): expected rgb(28,30,46), got rgb(204,99,250)\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n219430 pixels differ. First at (x=1, y=0): expected rgb(28,30,46), got rgb(204,99,250)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:"
+      }
+    },
+    {
+      "id": 10,
+      "kind": "leave-df-set",
+      "line": 94,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  vspan+0x38: ret with the direction flag possibly set (std without cld)   (ret)\n",
+        "differential": "GATE FAILED: runtime-abi\nrender_frame returned with the direction flag set\nview: w=1 h=1 cam=(-312,-184) tick=1234567890 rides=1 ride_state=[2 0 0 0 0 0 0 0]\nmap:\nA\nguests (slot:pos/state): 5:0/3\n",
+        "fuzz": "GATE FAILED: runtime-abi\nrender_frame returned with the direction flag set\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:343/3 30:250/3 31:350/2 32:268/4 33:15"
+      }
+    },
+    {
+      "id": 11,
+      "kind": "off-by-one",
+      "line": 7,
+      "before": "col_top:    .byte 3,3,2,2,1,1,0,0,0,0,1,1,2,2,3,3",
+      "after": "col_top:    .byte 3,3,2,2,1,1,0,0,1,0,1,1,2,2,3,3",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {}
+    },
+    {
+      "id": 12,
+      "kind": "signedness",
+      "line": 381,
+      "before": "shr ecx, 16",
+      "after": "sar ecx, 16",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {}
+    },
+    {
+      "id": 13,
+      "kind": "wrong-register",
+      "line": 87,
+      "before": "mov [rdi + rax], r8w",
+      "after": "mov [rdi + r8], r8w",
+      "caught_by": [
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0x7f3ebf1d74a9 while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=1 h=1 cam=(-312,-184) tick=1234567890 rides=1 ride_state=[2 0 0 0 0 0 0 0]\nmap:\nA\nguests (slot:pos/state): 5:0/3\n",
+        "fuzz": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0x7f90f4dd74a9 while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/stat"
+      }
+    },
+    {
+      "id": 14,
+      "kind": "clobber-callee-saved",
+      "line": 212,
+      "before": "ret",
+      "after": "xor rbp, rbp\n    ret",
+      "caught_by": [
+        "static-abi",
+        "differential",
+        "fuzz"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  sprite+0x63: ret with callee-saved rbp not restored to its entry value   (ret)\n",
+        "differential": "\n(timed out after 300s: likely an infinite loop)",
+        "fuzz": "\n(timed out after 128s: likely an infinite loop)"
+      }
+    },
+    {
+      "id": 15,
+      "kind": "delete",
+      "line": 317,
+      "before": "mov eax, [r12]",
+      "after": "",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n182007 pixels differ. First at (x=206, y=0): expected rgb(90,120,200), got rgb(128,128,128)\nview: w=64 h=64 cam=(192,68) tick=0 rides=8 ride_state=[0 1 2 3 4 0 1 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 0:0/1 1:61/2 2:122/3 3:183/4 4:244/1 5:305/2 6:366/3 7:427/4 8:488/1 9:549/2 10:610/3 11:671/4 12:732/1 13:793/2 14:854/3 15:915/4 16:976/1 17:1037/2 18:1",
+        "fuzz": "GATE FAILED: differential\n27303 pixels differ. First at (x=284, y=233): expected rgb(28,30,46), got rgb(226,80,140)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 "
+      }
+    },
+    {
+      "id": 16,
+      "kind": "flip-branch",
+      "line": 436,
+      "before": "jle .Ls_loop",
+      "after": "jg .Ls_loop",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n214192 pixels differ. First at (x=206, y=0): expected rgb(90,120,200), got rgb(28,30,46)\nview: w=64 h=64 cam=(192,68) tick=0 rides=8 ride_state=[0 1 2 3 4 0 1 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 0:0/1 1:61/2 2:122/3 3:183/4 4:244/1 5:305/2 6:366/3 7:427/4 8:488/1 9:549/2 10:610/3 11:671/4 12:732/1 13:793/2 14:854/3 15:915/4 16:976/1 17:1037/2 18:1098",
+        "fuzz": "GATE FAILED: differential\n36097 pixels differ. First at (x=300, y=233): expected rgb(226,80,140), got rgb(28,30,46)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 "
+      }
+    },
+    {
+      "id": 17,
+      "kind": "leave-df-set",
+      "line": 69,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  span+0x3a: ret with the direction flag possibly set (std without cld)   (ret)\n",
+        "differential": "GATE FAILED: runtime-abi\nrender_frame returned with the direction flag set\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\n",
+        "fuzz": "GATE FAILED: runtime-abi\nrender_frame returned with the direction flag set\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:343/3 30:250/3 31:350/2 32:268/4 33:15"
+      }
+    },
+    {
+      "id": 18,
+      "kind": "off-by-one",
+      "line": 354,
+      "before": "mov edx, [rsp + 12]",
+      "after": "mov edx, [rsp + 13]",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n160 pixels differ. First at (x=318, y=0): expected rgb(28,30,46), got rgb(74,140,72)\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n22088 pixels differ. First at (x=292, y=0): expected rgb(28,30,46), got rgb(74,140,72)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:"
+      }
+    },
+    {
+      "id": 19,
+      "kind": "signedness",
+      "line": 204,
+      "before": "jb .Lsprite_loop",
+      "after": "jl .Lsprite_loop",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {}
+    },
+    {
+      "id": 20,
+      "kind": "wrong-register",
+      "line": 192,
+      "before": "movzx edx, byte ptr [rax + rbp*8]",
+      "after": "movzx edx, byte ptr [rcx + rbp*8]",
+      "caught_by": [
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0x78d6ff while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=1 h=1 cam=(-312,-184) tick=1234567890 rides=1 ride_state=[2 0 0 0 0 0 0 0]\nmap:\nA\nguests (slot:pos/state): 5:0/3\n",
+        "fuzz": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0xa09696 while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:"
+      }
+    },
+    {
+      "id": 21,
+      "kind": "clobber-callee-saved",
+      "line": 469,
+      "before": "ret",
+      "after": "xor r14, r14\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  render_frame+0x254: ret with callee-saved r14 not restored to its entry value   (ret)\n",
+        "differential": "GATE FAILED: runtime-abi\nrender_frame did not preserve callee-saved register(s): r14\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\n",
+        "fuzz": "GATE FAILED: runtime-abi\nrender_frame did not preserve callee-saved register(s): r14\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:343/3 30:250/3 31:350/2 32:2"
+      }
+    },
+    {
+      "id": 22,
+      "kind": "delete",
+      "line": 115,
+      "before": "movzx ecx, byte ptr [rax + rbp]",
+      "after": "",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n394 pixels differ. First at (x=322, y=208): expected rgb(28,30,46), got rgb(74,140,72)\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n37543 pixels differ. First at (x=304, y=233): expected rgb(28,30,46), got rgb(226,80,140)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 "
+      }
+    },
+    {
+      "id": 23,
+      "kind": "flip-branch",
+      "line": 254,
+      "before": "jb .Lglyph_col",
+      "after": "jae .Lglyph_col",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n28 pixels differ. First at (x=6, y=4): expected rgb(240,240,240), got rgb(28,30,46)\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n280 pixels differ. First at (x=8, y=4): expected rgb(240,240,240), got rgb(28,30,46)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:34"
+      }
+    },
+    {
+      "id": 24,
+      "kind": "leave-df-set",
+      "line": 172,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  sides+0x6c: ret with the direction flag possibly set (std without cld)   (ret)\n",
+        "differential": "GATE FAILED: runtime-abi\nrender_frame returned with the direction flag set\nview: w=1 h=1 cam=(-312,-184) tick=1234567890 rides=1 ride_state=[2 0 0 0 0 0 0 0]\nmap:\nA\nguests (slot:pos/state): 5:0/3\n",
+        "fuzz": "GATE FAILED: runtime-abi\nrender_frame returned with the direction flag set\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:343/3 30:250/3 31:350/2 32:268/4 33:15"
+      }
+    },
+    {
+      "id": 25,
+      "kind": "off-by-one",
+      "line": 5,
+      "before": "dia_start:  .byte 6,4,2,0,0,2,4,6",
+      "after": "dia_start:  .byte 6,4,2,0,0,1,4,6",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n2 pixels differ. First at (x=313, y=213): expected rgb(28,30,46), got rgb(74,140,72)\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n147 pixels differ. First at (x=295, y=238): expected rgb(169,60,105), got rgb(226,80,140)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 "
+      }
+    },
+    {
+      "id": 26,
+      "kind": "signedness",
+      "line": 53,
+      "before": "jae .Lspan_done",
+      "after": "jge .Lspan_done",
+      "caught_by": [
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0x7f16c4c851ba while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=64 h=64 cam=(192,68) tick=0 rides=8 ride_state=[0 1 2 3 4 0 1 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 0:0/1 1",
+        "fuzz": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0x7f05ddf33b91 while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=60 h=11 cam=(-133,58) tick=18773 rides=5 ride_state=[2 3 1 4 2 0 2 2]\nmap:\n.E##..##..##.#..##.D.#..*.#*##E.#..####.*#AAD##.#.##"
+      }
+    },
+    {
+      "id": 27,
+      "kind": "wrong-register",
+      "line": 409,
+      "before": "movzx edx, word ptr [r12 + rbp*4 + 32]",
+      "after": "movzx edx, word ptr [r12 + r11*4 + 32]",
+      "caught_by": [
+        "runtime-abi",
+        "ghidra",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address (nil) while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=1 h=1 cam=(-312,-184) tick=1234567890 rides=1 ride_state=[2 0 0 0 0 0 0 0]\nmap:\nA\nguests (slot:pos/state): 5:0/3\n",
+        "ghidra": "GATE FAILED: ghidra\n  render_frame: decompiled code shows a read of a register nobody initialised (often a helper taking arguments outside SysV order rdi, rsi, rdx, rcx, r8, r9, so its caller appears to pass garbage): `in_R11`\n  decompiled C for review: /tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut5a/tmplwunl1fh/ws/decompiled.c\n",
+        "fuzz": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address (nil) while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/"
+      }
+    },
+    {
+      "id": 28,
+      "kind": "clobber-callee-saved",
+      "line": 69,
+      "before": "ret",
+      "after": "xor rbx, rbx\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  span+0x3c: ret with callee-saved rbx not restored to its entry value   (ret)\n",
+        "differential": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0x62334 while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\n",
+        "fuzz": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0x71a66 while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:1"
+      }
+    },
+    {
+      "id": 29,
+      "kind": "delete",
+      "line": 288,
+      "before": "add rdi, 3",
+      "after": "",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n255871 pixels differ. First at (x=1, y=0): expected rgb(28,30,46), got rgb(204,99,250)\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n219430 pixels differ. First at (x=1, y=0): expected rgb(28,30,46), got rgb(204,99,250)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:"
+      }
+    },
+    {
+      "id": 30,
+      "kind": "flip-branch",
+      "line": 92,
+      "before": "jnz .Lvspan_loop",
+      "after": "jz .Lvspan_loop",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n176 pixels differ. First at (x=312, y=201): expected rgb(169,60,105), got rgb(28,30,46)\nview: w=1 h=1 cam=(-312,-184) tick=1234567890 rides=1 ride_state=[2 0 0 0 0 0 0 0]\nmap:\nA\nguests (slot:pos/state): 5:0/3\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n8996 pixels differ. First at (x=294, y=238): expected rgb(169,60,105), got rgb(28,30,46)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 2"
+      }
+    },
+    {
+      "id": 31,
+      "kind": "leave-df-set",
+      "line": 265,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  glyph+0x96: ret with the direction flag possibly set (std without cld)   (ret)\n",
+        "differential": "GATE FAILED: runtime-abi\nrender_frame returned with the direction flag set\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\n",
+        "fuzz": "GATE FAILED: runtime-abi\nrender_frame returned with the direction flag set\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:343/3 30:250/3 31:350/2 32:268/4 33:15"
+      }
+    },
+    {
+      "id": 32,
+      "kind": "off-by-one",
+      "line": 5,
+      "before": "dia_start:  .byte 6,4,2,0,0,2,4,6",
+      "after": "dia_start:  .byte 6,4,2,0,0,2,4,5",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n2 pixels differ. First at (x=317, y=215): expected rgb(28,30,46), got rgb(74,140,72)\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n143 pixels differ. First at (x=299, y=240): expected rgb(169,60,105), got rgb(226,80,140)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 "
+      }
+    },
+    {
+      "id": 33,
+      "kind": "signedness",
+      "line": 409,
+      "before": "movzx edx, word ptr [r12 + rbp*4 + 32]",
+      "after": "movsx edx, word ptr [r12 + rbp*4 + 32]",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {}
+    },
+    {
+      "id": 34,
+      "kind": "wrong-register",
+      "line": 185,
+      "before": "mov rbx, rdi",
+      "after": "mov rbx, r15",
+      "caught_by": [
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0x60cba while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=1 h=1 cam=(-312,-184) tick=1234567890 rides=1 ride_state=[2 0 0 0 0 0 0 0]\nmap:\nA\nguests (slot:pos/state): 5:0/3\n",
+        "fuzz": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0x81215 while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:1"
+      }
+    },
+    {
+      "id": 35,
+      "kind": "clobber-callee-saved",
+      "line": 265,
+      "before": "ret",
+      "after": "xor r12, r12\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  glyph+0x98: ret with callee-saved r12 not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 36,
+      "kind": "delete",
+      "line": 355,
+      "before": "call diamond",
+      "after": "",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n80 pixels differ. First at (x=318, y=208): expected rgb(74,140,72), got rgb(28,30,46)\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n21848 pixels differ. First at (x=292, y=241): expected rgb(74,140,72), got rgb(28,30,46)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 2"
+      }
+    },
+    {
+      "id": 37,
+      "kind": "flip-branch",
+      "line": 447,
+      "before": "jnz .Ldigits",
+      "after": "jz .Ldigits",
+      "caught_by": [
+        "runtime-abi",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0x7fffa4323000 while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\n",
+        "fuzz": "GATE FAILED: differential\n412 pixels differ. First at (x=6, y=4): expected rgb(28,30,46), got rgb(240,240,240)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:34"
+      }
+    },
+    {
+      "id": 38,
+      "kind": "leave-df-set",
+      "line": 212,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  sprite+0x61: ret with the direction flag possibly set (std without cld)   (ret)\n",
+        "differential": "GATE FAILED: runtime-abi\nrender_frame returned with the direction flag set\nview: w=1 h=1 cam=(-312,-184) tick=1234567890 rides=1 ride_state=[2 0 0 0 0 0 0 0]\nmap:\nA\nguests (slot:pos/state): 5:0/3\n",
+        "fuzz": "GATE FAILED: runtime-abi\nrender_frame returned with the direction flag set\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:343/3 30:250/3 31:350/2 32:268/4 33:15"
+      }
+    },
+    {
+      "id": 39,
+      "kind": "off-by-one",
+      "line": 258,
+      "before": "add rsp, 8",
+      "after": "add rsp, 9",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  glyph+0x95: ret with rsp -1 bytes below its entry value (unbalanced push/pop or sub/add)   (ret)\n  glyph+0x95: ret with callee-saved rbx not restored to its entry value   (ret)\n  glyph+0x95: ret with callee-saved rbp not restored to its entry value   (ret)\n  glyph+0x95: ret with callee-saved r12 not restored to its entry value   (ret)\n  glyph+0x95: ret with callee-saved r",
+        "differential": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0x562bb08549 while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\n",
+        "fuzz": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address (nil) while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/"
+      }
+    },
+    {
+      "id": 40,
+      "kind": "signedness",
+      "line": 194,
+      "before": "movzx esi, byte ptr [rax + rbp*8 + 1]",
+      "after": "movsx esi, byte ptr [rax + rbp*8 + 1]",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {}
+    },
+    {
+      "id": 41,
+      "kind": "wrong-register",
+      "line": 185,
+      "before": "mov rbx, rdi",
+      "after": "mov rbx, rcx",
+      "caught_by": [
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0x7ee3b9 while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=1 h=1 cam=(-312,-184) tick=1234567890 rides=1 ride_state=[2 0 0 0 0 0 0 0]\nmap:\nA\nguests (slot:pos/state): 5:0/3\n",
+        "fuzz": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0xa8a8a6 while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:"
+      }
+    },
+    {
+      "id": 42,
+      "kind": "clobber-callee-saved",
+      "line": 265,
+      "before": "ret",
+      "after": "xor r14, r14\n    ret",
+      "caught_by": [
+        "static-abi",
+        "differential",
+        "fuzz"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  glyph+0x98: ret with callee-saved r14 not restored to its entry value   (ret)\n",
+        "differential": "\n(timed out after 300s: likely an infinite loop)",
+        "fuzz": "\n(timed out after 128s: likely an infinite loop)"
+      }
+    },
+    {
+      "id": 43,
+      "kind": "delete",
+      "line": 229,
+      "before": "lea r13, [rax + rdx]",
+      "after": "",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n32 pixels differ. First at (x=6, y=4): expected rgb(240,240,240), got rgb(28,30,46)\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n320 pixels differ. First at (x=8, y=4): expected rgb(240,240,240), got rgb(28,30,46)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:34"
+      }
+    },
+    {
+      "id": 44,
+      "kind": "flip-branch",
+      "line": 51,
+      "before": "jle .Lspan_done",
+      "after": "jg .Lspan_done",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n128 pixels differ. First at (x=4, y=4): expected rgb(240,240,240), got rgb(28,30,46)\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n27573 pixels differ. First at (x=4, y=4): expected rgb(240,240,240), got rgb(28,30,46)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:"
+      }
+    },
+    {
+      "id": 45,
+      "kind": "leave-df-set",
+      "line": 469,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  render_frame+0x252: ret with the direction flag possibly set (std without cld)   (ret)\n",
+        "differential": "GATE FAILED: runtime-abi\nrender_frame returned with the direction flag set\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\n",
+        "fuzz": "GATE FAILED: runtime-abi\nrender_frame returned with the direction flag set\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:343/3 30:250/3 31:350/2 32:268/4 33:15"
+      }
+    },
+    {
+      "id": 46,
+      "kind": "off-by-one",
+      "line": 415,
+      "before": "and esi, 3",
+      "after": "and esi, 4",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n32 pixels differ. First at (x=318, y=206): expected rgb(240,196,160), got rgb(169,60,105)\nview: w=1 h=1 cam=(-312,-184) tick=1234567890 rides=1 ride_state=[2 0 0 0 0 0 0 0]\nmap:\nA\nguests (slot:pos/state): 5:0/3\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n549 pixels differ. First at (x=304, y=275): expected rgb(240,196,160), got rgb(66,128,66)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 "
+      }
+    },
+    {
+      "id": 47,
+      "kind": "signedness",
+      "line": 83,
+      "before": "jae .Lvspan_next",
+      "after": "jge .Lvspan_next",
+      "caught_by": [
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0x7f60d6277f80 while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=64 h=64 cam=(192,68) tick=0 rides=8 ride_state=[0 1 2 3 4 0 1 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 0:0/1 1",
+        "fuzz": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0x7f51eb9427d7 while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=11 h=42 cam=(-205,22) tick=18773 rides=5 ride_state=[2 3 1 4 2 0 2 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 0:"
+      }
+    },
+    {
+      "id": 48,
+      "kind": "wrong-register",
+      "line": 168,
+      "before": "pop r13",
+      "after": "pop r9",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  sides+0x6b: ret with callee-saved r13 not restored to its entry value   (ret)\n",
+        "differential": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0x5c28a while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=1 h=1 cam=(-312,-184) tick=1234567890 rides=1 ride_state=[2 0 0 0 0 0 0 0]\nmap:\nA\nguests (slot:pos/state): 5:0/3\n",
+        "fuzz": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0x6d7f9 while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:1"
+      }
+    },
+    {
+      "id": 49,
+      "kind": "clobber-callee-saved",
+      "line": 172,
+      "before": "ret",
+      "after": "xor r12, r12\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  sides+0x6e: ret with callee-saved r12 not restored to its entry value   (ret)\n",
+        "differential": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0x22 while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=1 h=1 cam=(-312,-184) tick=1234567890 rides=1 ride_state=[2 0 0 0 0 0 0 0]\nmap:\nA\nguests (slot:pos/state): 5:0/3\n",
+        "fuzz": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address 0x22 while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2"
+      }
+    },
+    {
+      "id": 50,
+      "kind": "delete",
+      "line": 125,
+      "before": "pop r12",
+      "after": "",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  diamond+0x4c: ret with rsp 8 bytes below its entry value (unbalanced push/pop or sub/add)   (ret)\n  diamond+0x4c: ret with callee-saved rbx not restored to its entry value   (ret)\n  diamond+0x4c: ret with callee-saved rbp not restored to its entry value   (ret)\n  diamond+0x4c: ret with callee-saved r12 not restored to its entry value   (ret)\n",
+        "differential": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address (nil) while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\n",
+        "fuzz": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address (nil) while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/"
+      }
+    },
+    {
+      "id": 51,
+      "kind": "flip-branch",
+      "line": 335,
+      "before": "jne .Lnot_grass",
+      "after": "je .Lnot_grass",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n80 pixels differ. First at (x=318, y=208): expected rgb(74,140,72), got rgb(176,164,140)\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n21848 pixels differ. First at (x=292, y=241): expected rgb(74,140,72), got rgb(176,164,140)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/"
+      }
+    },
+    {
+      "id": 52,
+      "kind": "signedness",
+      "line": 429,
+      "before": "jb .Lg_loop",
+      "after": "jl .Lg_loop",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {}
+    },
+    {
+      "id": 53,
+      "kind": "wrong-register",
+      "line": 281,
+      "before": "mov r13, rsi",
+      "after": "mov r12, rsi",
+      "caught_by": [
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address (nil) while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\n",
+        "fuzz": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address (nil) while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/"
+      }
+    },
+    {
+      "id": 54,
+      "kind": "clobber-callee-saved",
+      "line": 469,
+      "before": "ret",
+      "after": "xor r13, r13\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  render_frame+0x254: ret with callee-saved r13 not restored to its entry value   (ret)\n",
+        "differential": "GATE FAILED: runtime-abi\nrender_frame did not preserve callee-saved register(s): r13\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\n",
+        "fuzz": "GATE FAILED: runtime-abi\nrender_frame did not preserve callee-saved register(s): r13\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:343/3 30:250/3 31:350/2 32:2"
+      }
+    },
+    {
+      "id": 55,
+      "kind": "delete",
+      "line": 463,
+      "before": "pop r15",
+      "after": "",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  render_frame+0x24f: ret with rsp 8 bytes below its entry value (unbalanced push/pop or sub/add)   (ret)\n  render_frame+0x24f: ret with callee-saved rbx not restored to its entry value   (ret)\n  render_frame+0x24f: ret with callee-saved rbp not restored to its entry value   (ret)\n  render_frame+0x24f: ret with callee-saved r12 not restored to its entry value   (ret)\n  rend",
+        "differential": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address (nil) while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\n",
+        "fuzz": "GATE FAILED: runtime-abi\nsignal 11 (SIGSEGV) at address (nil) while running: render_frame (framebuffer ends at a guard page)\nThis means an access outside the argument buffers (they end at unmapped guard pages), a write to a read-only input, or a bad jump.\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/"
+      }
+    },
+    {
+      "id": 56,
+      "kind": "flip-branch",
+      "line": 164,
+      "before": "jb .Lsides_loop",
+      "after": "jae .Lsides_loop",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n164 pixels differ. First at (x=313, y=201): expected rgb(169,60,105), got rgb(28,30,46)\nview: w=1 h=1 cam=(-312,-184) tick=1234567890 rides=1 ride_state=[2 0 0 0 0 0 0 0]\nmap:\nA\nguests (slot:pos/state): 5:0/3\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n8406 pixels differ. First at (x=295, y=238): expected rgb(169,60,105), got rgb(28,30,46)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 2"
+      }
+    },
+    {
+      "id": 57,
+      "kind": "off-by-one",
+      "line": 235,
+      "before": "mov ecx, 2",
+      "after": "mov ecx, 1",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "differential": "GATE FAILED: differential\n44 pixels differ. First at (x=8, y=4): expected rgb(240,240,240), got rgb(28,30,46)\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\nexpected.png, got.png and diff.png are in your directory.\n",
+        "fuzz": "GATE FAILED: differential\n344 pixels differ. First at (x=4, y=4): expected rgb(240,240,240), got rgb(28,30,46)\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:34"
+      }
+    },
+    {
+      "id": 58,
+      "kind": "signedness",
+      "line": 313,
+      "before": "jg .Lx_done",
+      "after": "ja .Lx_done",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {}
+    },
+    {
+      "id": 59,
+      "kind": "wrong-register",
+      "line": 464,
+      "before": "pop r14",
+      "after": "pop r9",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  render_frame+0x251: ret with callee-saved r14 not restored to its entry value   (ret)\n",
+        "differential": "GATE FAILED: runtime-abi\nrender_frame did not preserve callee-saved register(s): r14\nview: w=1 h=1 cam=(-312,-184) tick=0 rides=1 ride_state=[0 0 0 0 0 0 0 0]\nmap:\n.\nguests (slot:pos/state):\n",
+        "fuzz": "GATE FAILED: runtime-abi\nrender_frame did not preserve callee-saved register(s): r14\nview: w=21 h=27 cam=(-78,-217) tick=4294904925 rides=3 ride_state=[2 3 3 0 1 3 4 2]\nmap:\n(map too large to print)\nguests (slot:pos/state): 1:13/2 2:190/4 7:136/4 8:541/4 10:130/2 11:89/4 14:211/1 15:61/4 16:495/1 17:168/4 18:475/2 20:382/2 22:335/4 23:452/1 24:105/4 26:359/2 27:69/3 29:343/3 30:250/3 31:350/2 32:2"
+      }
+    }
+  ]
+}

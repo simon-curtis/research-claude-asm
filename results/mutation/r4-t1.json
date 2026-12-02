@@ -1,0 +1,1382 @@
+{
+  "asm": "/home/user/.cache/claude-asm/trials/4-inflate/t1/ws/inflate.s",
+  "pool": 5160,
+  "results": [
+    {
+      "id": 0,
+      "kind": "clobber-callee-saved",
+      "line": 114,
+      "before": "ret",
+      "after": "xor r15, r15\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  write_all+0x46: ret with callee-saved r15 not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 1,
+      "kind": "delete",
+      "line": 105,
+      "before": "add rbx, rax",
+      "after": "",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {}
+    },
+    {
+      "id": 2,
+      "kind": "flip-branch",
+      "line": 278,
+      "before": "jbe .Lb_left",
+      "after": "ja .Lb_left",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: empty final fixed block (2 compressed bytes)\nzlib accepts this stream and produces 0 bytes.\nyour program exited with status 1 after writing 0 bytes (0.02s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 0300\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #4 (12 compressed bytes)\nzlib accepts this stream and produces 10 bytes.\nyour program exited with status 1 after writing 0 bytes (0.03s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: d36d96991721667351e71300\n"
+      }
+    },
+    {
+      "id": 3,
+      "kind": "leave-df-set",
+      "line": 138,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi",
+        "streams"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  flush_out+0x73: ret with the direction flag possibly set (std without cld)   (ret)\n",
+        "streams": "GATE FAILED: streams\ncase: 30 MB of zeros, level 9 (30536 compressed bytes)\nzlib accepts this stream and produces 31457280 bytes.\nyour program exited with status 1 after writing 8355332 bytes (0.09s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n"
+      }
+    },
+    {
+      "id": 4,
+      "kind": "off-by-one",
+      "line": 585,
+      "before": "cmp eax, 16",
+      "after": "cmp eax, 15",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: records data, 1000 bytes, level 6, strategy rle, window 2^12, memLevel 4 (327 compressed bytes)\nzlib accepts this stream and produces 1000 bytes.\nyour program exited with status 1 after writing 0 bytes (0.02s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #290 (216 compressed bytes)\nzlib accepts this stream and produces 380 bytes.\nyour program exited with status 1 after writing 0 bytes (0.01s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n"
+      }
+    },
+    {
+      "id": 5,
+      "kind": "signedness",
+      "line": 669,
+      "before": "jb .Lm_stored",
+      "after": "jl .Lm_stored",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {}
+    },
+    {
+      "id": 6,
+      "kind": "wrong-register",
+      "line": 367,
+      "before": "push r12",
+      "after": "push r10",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  inflate_codes+0x10d: ret with callee-saved r12 not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 7,
+      "kind": "clobber-callee-saved",
+      "line": 360,
+      "before": "ret",
+      "after": "xor rbp, rbp\n    ret",
+      "caught_by": [
+        "static-abi",
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  build+0x178: ret with callee-saved rbp not restored to its entry value   (ret)\n",
+        "streams": "GATE FAILED: streams\ncase: records data, 1000 bytes, level 6, strategy rle, window 2^12, memLevel 4 (327 compressed bytes)\nzlib accepts this stream and produces 1000 bytes.\nyour program exited with status 1 after writing 0 bytes (0.02s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #7 (62 compressed bytes)\nzlib accepts this stream and produces 28 bytes.\nyour program exited with status 0 after writing 0 bytes (0.05s).\nfirst differing output byte at offset 0: expected 18ebeba5d4ee4ceb, got (end)\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 05c9b16ec4400cc4d06e3bf5fb51fb1bdb"
+      }
+    },
+    {
+      "id": 8,
+      "kind": "delete",
+      "line": 491,
+      "before": "pop r12",
+      "after": "",
+      "caught_by": [
+        "static-abi",
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  inflate_stored+0xbe: ret with rsp 8 bytes below its entry value (unbalanced push/pop or sub/add)   (ret)\n  inflate_stored+0xbe: ret with callee-saved rbx not restored to its entry value   (ret)\n  inflate_stored+0xbe: ret with callee-saved r12 not restored to its entry value   (ret)\n",
+        "streams": "GATE FAILED: streams\ncase: empty final stored block (5 compressed bytes)\nzlib accepts this stream and produces 0 bytes.\nyour program was killed by signal 11 SIGSEGV after writing 0 bytes (0.24s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 010000ffff\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #6 (71 compressed bytes)\nzlib accepts this stream and produces 66 bytes.\nyour program was killed by signal 11 SIGSEGV after writing 0 bytes (0.35s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n"
+      }
+    },
+    {
+      "id": 9,
+      "kind": "flip-branch",
+      "line": 646,
+      "before": "jnz .Ly_fail",
+      "after": "jz .Ly_fail",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: records data, 1000 bytes, level 6, strategy rle, window 2^12, memLevel 4 (327 compressed bytes)\nzlib accepts this stream and produces 1000 bytes.\nyour program exited with status 1 after writing 0 bytes (0.03s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #7 (62 compressed bytes)\nzlib accepts this stream and produces 28 bytes.\nyour program exited with status 1 after writing 0 bytes (0.05s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 05c9b16ec4400cc4d06e3bf5fb51fb1bdb2ceaf982c57fb81af4fb19c1b4db6d2740680e501b942a5e41b0ff7ebc397e79b142bf7f5bdfff"
+      }
+    },
+    {
+      "id": 10,
+      "kind": "leave-df-set",
+      "line": 142,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  flush_out+0x7f: ret with the direction flag possibly set (std without cld)   (ret)\n"
+      }
+    },
+    {
+      "id": 11,
+      "kind": "off-by-one",
+      "line": 13,
+      "before": "dbase:  .short 1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577",
+      "after": "dbase:  .short 1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,770,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: text data, 40000 bytes, level 8, strategy default, window 2^15, memLevel 9, with mid-stream flushes (8529 compressed bytes)\nzlib accepts this stream and produces 40000 bytes.\nyour program exited with status 0 after writing 40000 bytes (0.03s).\nfirst differing output byte at offset 937: expected 7175657565207269, got 2071756575652072\nthe input is saved to failing_input.bi",
+        "malformed": "GATE FAILED: malformed\ncase: zlib stream of 854 bytes with 3 flipped bit(s) (854 compressed bytes)\nzlib accepts this stream and produces 2370 bytes.\nyour program exited with status 0 after writing 2370 bytes (0.04s).\nfirst differing output byte at offset 867: expected 64726f7020746872, got 0a64726f70206872\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n"
+      }
+    },
+    {
+      "id": 12,
+      "kind": "signedness",
+      "line": 391,
+      "before": "movzx r13d, word ptr [rcx+r14*2]",
+      "after": "movsx r13d, word ptr [rcx+r14*2]",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {}
+    },
+    {
+      "id": 13,
+      "kind": "wrong-register",
+      "line": 74,
+      "before": "add rbx, rax",
+      "after": "add rdi, rax",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: empty final stored block (5 compressed bytes)\nzlib accepts this stream and produces 0 bytes.\nyour program exited with status 1 after writing 0 bytes (0.03s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 010000ffff\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #4 (12 compressed bytes)\nzlib accepts this stream and produces 10 bytes.\nyour program exited with status 1 after writing 0 bytes (0.04s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: d36d96991721667351e71300\n"
+      }
+    },
+    {
+      "id": 14,
+      "kind": "clobber-callee-saved",
+      "line": 221,
+      "before": "ret",
+      "after": "xor r12, r12\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  decode+0x8b: ret with callee-saved r12 not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 15,
+      "kind": "delete",
+      "line": 555,
+      "before": "rep stosb",
+      "after": "",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: text data, 40000 bytes, level 8, strategy default, window 2^15, memLevel 9, with mid-stream flushes (8529 compressed bytes)\nzlib accepts this stream and produces 40000 bytes.\nyour program exited with status 1 after writing 0 bytes (0.03s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #223 (202 compressed bytes)\nzlib accepts this stream and produces 112 bytes.\nyour program exited with status 1 after writing 0 bytes (0.01s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n"
+      }
+    },
+    {
+      "id": 16,
+      "kind": "flip-branch",
+      "line": 551,
+      "before": "ja .Ly_fail",
+      "after": "jbe .Ly_fail",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: records data, 1000 bytes, level 6, strategy rle, window 2^12, memLevel 4 (327 compressed bytes)\nzlib accepts this stream and produces 1000 bytes.\nyour program exited with status 1 after writing 0 bytes (0.03s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #7 (62 compressed bytes)\nzlib accepts this stream and produces 28 bytes.\nyour program exited with status 1 after writing 0 bytes (0.04s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 05c9b16ec4400cc4d06e3bf5fb51fb1bdb2ceaf982c57fb81af4fb19c1b4db6d2740680e501b942a5e41b0ff7ebc397e79b142bf7f5bdfff"
+      }
+    },
+    {
+      "id": 17,
+      "kind": "leave-df-set",
+      "line": 655,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi",
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  inflate_dynamic+0x1bf: ret with the direction flag possibly set (std without cld)   (ret)\n",
+        "streams": "GATE FAILED: streams\ncase: text data, 258 bytes, level 4, strategy filtered, window 2^9, memLevel 8, with mid-stream flushes (195 compressed bytes)\nzlib accepts this stream and produces 258 bytes.\nyour program exited with status 1 after writing 0 bytes (0.01s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #8 (43 compressed bytes)\nzlib accepts this stream and produces 45 bytes.\nyour program exited with status 1 after writing 0 bytes (0.04s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 04c0010100000040a0317e1b649530ac00c20bba431b0000000041bd9fe0993ecf13acdedf57d57d57fd35\n"
+      }
+    },
+    {
+      "id": 18,
+      "kind": "off-by-one",
+      "line": 12,
+      "before": "lbase:  .short 3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258",
+      "after": "lbase:  .short 3,5,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: text data, 258 bytes, level 4, strategy filtered, window 2^9, memLevel 8, with mid-stream flushes (195 compressed bytes)\nzlib accepts this stream and produces 258 bytes.\nyour program exited with status 0 after writing 259 bytes (0.02s).\nfirst differing output byte at offset 62: expected 62616e6b65642e0a, got 7162616e6b65642e\nthe input is saved to failing_input.bin, the e",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #417 (157 compressed bytes)\nzlib accepts this stream and produces 160 bytes.\nyour program exited with status 0 after writing 161 bytes (0.03s).\nfirst differing output byte at offset 110: expected dfdfdfdfdfdfdfdf, got a6dfdfdfdfdfdfdf\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n"
+      }
+    },
+    {
+      "id": 19,
+      "kind": "signedness",
+      "line": 586,
+      "before": "jb .Ly_lit",
+      "after": "jl .Ly_lit",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {}
+    },
+    {
+      "id": 20,
+      "kind": "wrong-register",
+      "line": 366,
+      "before": "push rbp",
+      "after": "push r8",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  inflate_codes+0x10e: ret with callee-saved rbp not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 21,
+      "kind": "clobber-callee-saved",
+      "line": 162,
+      "before": "ret",
+      "after": "xor r15, r15\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  getbits+0x3e: ret with callee-saved r15 not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 22,
+      "kind": "delete",
+      "line": 314,
+      "before": "movzx r11d, word ptr [rbp+T_COUNT+r10*2]",
+      "after": "",
+      "caught_by": [
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "ghidra": "GATE FAILED: ghidra\n  build: decompiled code shows a read of a register nobody initialised (often a helper taking arguments outside SysV order rdi, rsi, rdx, rcx, r8, r9, so its caller appears to pass garbage): `in_R11D`\n  decompiled C for review: /tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut4/tmpacorlzyp/ws/decompiled.c\n",
+        "streams": "GATE FAILED: streams\ncase: empty final fixed block (2 compressed bytes)\nzlib accepts this stream and produces 0 bytes.\nyour program exited with status 1 after writing 0 bytes (0.02s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 0300\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #4 (12 compressed bytes)\nzlib accepts this stream and produces 10 bytes.\nyour program exited with status 1 after writing 0 bytes (0.01s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: d36d96991721667351e71300\n"
+      }
+    },
+    {
+      "id": 23,
+      "kind": "flip-branch",
+      "line": 549,
+      "before": "ja .Ly_fail",
+      "after": "jbe .Ly_fail",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: records data, 1000 bytes, level 6, strategy rle, window 2^12, memLevel 4 (327 compressed bytes)\nzlib accepts this stream and produces 1000 bytes.\nyour program exited with status 1 after writing 0 bytes (0.02s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #7 (62 compressed bytes)\nzlib accepts this stream and produces 28 bytes.\nyour program exited with status 1 after writing 0 bytes (0.02s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 05c9b16ec4400cc4d06e3bf5fb51fb1bdb2ceaf982c57fb81af4fb19c1b4db6d2740680e501b942a5e41b0ff7ebc397e79b142bf7f5bdfff"
+      }
+    },
+    {
+      "id": 24,
+      "kind": "leave-df-set",
+      "line": 83,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi",
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  read_input+0x40: ret with the direction flag possibly set (std without cld)   (ret)\n",
+        "streams": "GATE FAILED: streams\ncase: empty final fixed block (2 compressed bytes)\nzlib accepts this stream and produces 0 bytes.\nyour program exited with status 1 after writing 0 bytes (0.01s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 0300\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #4 (12 compressed bytes)\nzlib accepts this stream and produces 10 bytes.\nyour program exited with status 1 after writing 0 bytes (0.04s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: d36d96991721667351e71300\n"
+      }
+    },
+    {
+      "id": 25,
+      "kind": "off-by-one",
+      "line": 182,
+      "before": "shr rax, 3",
+      "after": "shr rax, 2",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: fixed block using length code 284 with 31 extra bits (7 compressed bytes)\nzlib accepts this stream and produces 517 bytes.\nyour program exited with status 0 after writing 2 bytes (0.03s).\nfirst differing output byte at offset 1: expected 4141414141414141, got f0\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 731cf960140000\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #4 (12 compressed bytes)\nzlib accepts this stream and produces 10 bytes.\nyour program exited with status 0 after writing 6 bytes (0.05s).\nfirst differing output byte at offset 1: expected 831c9e58163cd12c, got 1c14062710\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: d36d96991721667351e71300\n"
+      }
+    },
+    {
+      "id": 26,
+      "kind": "signedness",
+      "line": 128,
+      "before": "jbe .Lf_keep",
+      "after": "jle .Lf_keep",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {}
+    },
+    {
+      "id": 27,
+      "kind": "wrong-register",
+      "line": 71,
+      "before": "test rax, rax",
+      "after": "test r11, rax",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: empty final fixed block (2 compressed bytes)\nzlib accepts this stream and produces 0 bytes.\nyour program exited with status 1 after writing 0 bytes (0.01s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 0300\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #37 (144 compressed bytes)\nzlib accepts this stream and produces 139 bytes.\nyour program exited with status 1 after writing 0 bytes (0.05s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n"
+      }
+    },
+    {
+      "id": 28,
+      "kind": "clobber-callee-saved",
+      "line": 55,
+      "before": "ret",
+      "after": "xor r13, r13\n    ret",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {}
+    },
+    {
+      "id": 29,
+      "kind": "delete",
+      "line": 686,
+      "before": "ret",
+      "after": "",
+      "caught_by": [
+        "static-abi",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  inflate_main+0x44: falls off the end of the code   (pop    rbx)\n",
+        "ghidra": "GATE FAILED: ghidra\n  inflate_main: decompiled code shows Ghidra hit undecodable bytes: `WARNING: Bad instruction`\n  inflate_main: decompiled code shows control flow into data: `WARNING: Control flow encountered bad instruction data`\n  inflate_main: decompiled code shows control flow into data: `halt_baddata()`\n  decompiled C for review: /tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0fa",
+        "streams": "GATE FAILED: streams\ncase: empty final stored block (5 compressed bytes)\nzlib accepts this stream and produces 0 bytes.\nyour program was killed by signal 11 SIGSEGV after writing 0 bytes (0.46s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 010000ffff\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #4 (12 compressed bytes)\nzlib accepts this stream and produces 10 bytes.\nyour program was killed by signal 11 SIGSEGV after writing 0 bytes (0.31s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: d36d96991721667351e71300\n"
+      }
+    },
+    {
+      "id": 30,
+      "kind": "flip-branch",
+      "line": 65,
+      "before": "jz .Lr_done",
+      "after": "jnz .Lr_done",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: empty final stored block (5 compressed bytes)\nzlib accepts this stream and produces 0 bytes.\nyour program exited with status 1 after writing 0 bytes (0.06s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 010000ffff\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #4 (12 compressed bytes)\nzlib accepts this stream and produces 10 bytes.\nyour program exited with status 1 after writing 0 bytes (0.07s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: d36d96991721667351e71300\n"
+      }
+    },
+    {
+      "id": 31,
+      "kind": "leave-df-set",
+      "line": 226,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi",
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  decode+0x9c: ret with the direction flag possibly set (std without cld)   (ret)\n",
+        "streams": "GATE FAILED: streams\ncase: records data, 1000 bytes, level 6, strategy rle, window 2^12, memLevel 4 (327 compressed bytes)\nzlib accepts this stream and produces 1000 bytes.\nyour program exited with status 0 after writing 1000 bytes (0.03s).\nfirst differing output byte at offset 116: expected 5249444500000000, got 0052494445000000\nthe input is saved to failing_input.bin, the expected output to expe",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #223 (202 compressed bytes)\nzlib accepts this stream and produces 112 bytes.\nyour program exited with status 1 after writing 0 bytes (0.02s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n"
+      }
+    },
+    {
+      "id": 32,
+      "kind": "off-by-one",
+      "line": 15,
+      "before": "dext:   .byte 0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13",
+      "after": "dext:   .byte 0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,9,11,11,12,12,13,13",
+      "caught_by": [
+        "streams"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: text data, 40000 bytes, level 8, strategy default, window 2^15, memLevel 9, with mid-stream flushes (8529 compressed bytes)\nzlib accepts this stream and produces 40000 bytes.\nyour program exited with status 1 after writing 0 bytes (0.04s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n"
+      }
+    },
+    {
+      "id": 33,
+      "kind": "signedness",
+      "line": 376,
+      "before": "jb .Lc_room",
+      "after": "jl .Lc_room",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {}
+    },
+    {
+      "id": 34,
+      "kind": "wrong-register",
+      "line": 483,
+      "before": "add [rip+outpos], rax",
+      "after": "add [rip+outpos], rbp",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: stored 65535 (65540 compressed bytes)\nzlib accepts this stream and produces 65535 bytes.\nyour program exited with status 0 after writing 0 bytes (0.05s).\nfirst differing output byte at offset 0: expected 0001020304050607, got (end)\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #6 (71 compressed bytes)\nzlib accepts this stream and produces 66 bytes.\nyour program exited with status 0 after writing 0 bytes (0.07s).\nfirst differing output byte at offset 0: expected 4876fcc0bf952bd5, got (end)\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n"
+      }
+    },
+    {
+      "id": 35,
+      "kind": "clobber-callee-saved",
+      "line": 55,
+      "before": "ret",
+      "after": "xor r14, r14\n    ret",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {}
+    },
+    {
+      "id": 36,
+      "kind": "delete",
+      "line": 668,
+      "before": "je .Lm_fixed",
+      "after": "",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: empty final fixed block (2 compressed bytes)\nzlib accepts this stream and produces 0 bytes.\nyour program exited with status 1 after writing 0 bytes (0.01s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 0300\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #4 (12 compressed bytes)\nzlib accepts this stream and produces 10 bytes.\nyour program exited with status 1 after writing 0 bytes (0.03s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: d36d96991721667351e71300\n"
+      }
+    },
+    {
+      "id": 37,
+      "kind": "flip-branch",
+      "line": 275,
+      "before": "js .Lb_err",
+      "after": "jns .Lb_err",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: empty final fixed block (2 compressed bytes)\nzlib accepts this stream and produces 0 bytes.\nyour program exited with status 1 after writing 0 bytes (0.02s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 0300\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #4 (12 compressed bytes)\nzlib accepts this stream and produces 10 bytes.\nyour program exited with status 1 after writing 0 bytes (0.03s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: d36d96991721667351e71300\n"
+      }
+    },
+    {
+      "id": 38,
+      "kind": "leave-df-set",
+      "line": 435,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi",
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  inflate_codes+0x10e: ret with the direction flag possibly set (std without cld)   (ret)\n",
+        "streams": "GATE FAILED: streams\ncase: text data, 2 bytes, level 3, strategy fixed, window 2^15, memLevel 8, with mid-stream flushes (9 compressed bytes)\nzlib accepts this stream and produces 2 bytes.\nyour program exited with status 1 after writing 0 bytes (0.05s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 02280520808a000300\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #8 (43 compressed bytes)\nzlib accepts this stream and produces 45 bytes.\nyour program exited with status 1 after writing 0 bytes (0.06s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 04c0010100000040a0317e1b649530ac00c20bba431b0000000041bd9fe0993ecf13acdedf57d57d57fd35\n"
+      }
+    },
+    {
+      "id": 39,
+      "kind": "off-by-one",
+      "line": 592,
+      "before": "add eax, 11",
+      "after": "add eax, 12",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: records data, 1000 bytes, level 6, strategy rle, window 2^12, memLevel 4 (327 compressed bytes)\nzlib accepts this stream and produces 1000 bytes.\nyour program exited with status 1 after writing 0 bytes (0.04s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #7 (62 compressed bytes)\nzlib accepts this stream and produces 28 bytes.\nyour program exited with status 1 after writing 0 bytes (0.04s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 05c9b16ec4400cc4d06e3bf5fb51fb1bdb2ceaf982c57fb81af4fb19c1b4db6d2740680e501b942a5e41b0ff7ebc397e79b142bf7f5bdfff"
+      }
+    },
+    {
+      "id": 40,
+      "kind": "signedness",
+      "line": 462,
+      "before": "ja .Ls_fail",
+      "after": "jg .Ls_fail",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {}
+    },
+    {
+      "id": 41,
+      "kind": "wrong-register",
+      "line": 182,
+      "before": "shr rax, 3",
+      "after": "shr r8, 3",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: fixed block using length code 284 with 31 extra bits (7 compressed bytes)\nzlib accepts this stream and produces 517 bytes.\nyour program exited with status 0 after writing 1 bytes (0.01s).\nfirst differing output byte at offset 0: expected 4141414141414141, got 01\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 731cf960140000\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #4 (12 compressed bytes)\nzlib accepts this stream and produces 10 bytes.\nyour program exited with status 0 after writing 1 bytes (0.04s).\nfirst differing output byte at offset 0: expected 2d831c9e58163cd1, got 9e\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: d36d96991721667351e71300\n"
+      }
+    },
+    {
+      "id": 42,
+      "kind": "clobber-callee-saved",
+      "line": 221,
+      "before": "ret",
+      "after": "xor rbx, rbx\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  decode+0x8b: ret with callee-saved rbx not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 43,
+      "kind": "delete",
+      "line": 318,
+      "before": "xor eax, eax",
+      "after": "",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: empty final fixed block (2 compressed bytes)\nzlib accepts this stream and produces 0 bytes.\nyour program was killed by signal 11 SIGSEGV after writing 0 bytes (0.40s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 0300\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #4 (12 compressed bytes)\nzlib accepts this stream and produces 10 bytes.\nyour program was killed by signal 11 SIGSEGV after writing 0 bytes (0.32s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: d36d96991721667351e71300\n"
+      }
+    },
+    {
+      "id": 44,
+      "kind": "flip-branch",
+      "line": 612,
+      "before": "ja .Ly_fail",
+      "after": "jbe .Ly_fail",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: records data, 1000 bytes, level 6, strategy rle, window 2^12, memLevel 4 (327 compressed bytes)\nzlib accepts this stream and produces 1000 bytes.\nyour program exited with status 1 after writing 0 bytes (0.05s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #7 (62 compressed bytes)\nzlib accepts this stream and produces 28 bytes.\nyour program exited with status 1 after writing 0 bytes (0.06s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 05c9b16ec4400cc4d06e3bf5fb51fb1bdb2ceaf982c57fb81af4fb19c1b4db6d2740680e501b942a5e41b0ff7ebc397e79b142bf7f5bdfff"
+      }
+    },
+    {
+      "id": 45,
+      "kind": "leave-df-set",
+      "line": 175,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi",
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  check_overrun+0x22: ret with the direction flag possibly set (std without cld)   (ret)\n",
+        "streams": "GATE FAILED: streams\ncase: stored 65535 (65540 compressed bytes)\nzlib accepts this stream and produces 65535 bytes.\nyour program was killed by signal 11 SIGSEGV after writing 0 bytes (0.01s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #6 (71 compressed bytes)\nzlib accepts this stream and produces 66 bytes.\nyour program exited with status 0 after writing 66 bytes (0.06s).\nfirst differing output byte at offset 1: expected 76fcc0bf952bd5e1, got 0000000000000000\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n"
+      }
+    },
+    {
+      "id": 46,
+      "kind": "off-by-one",
+      "line": 516,
+      "before": "mov esi, 288",
+      "after": "mov esi, 289",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: empty final fixed block (2 compressed bytes)\nzlib accepts this stream and produces 0 bytes.\nyour program exited with status 1 after writing 0 bytes (0.02s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 0300\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #4 (12 compressed bytes)\nzlib accepts this stream and produces 10 bytes.\nyour program exited with status 1 after writing 0 bytes (0.03s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: d36d96991721667351e71300\n"
+      }
+    },
+    {
+      "id": 47,
+      "kind": "signedness",
+      "line": 290,
+      "before": "movzx edx, word ptr [rbp+T_COUNT+rcx*2]",
+      "after": "movsx edx, word ptr [rbp+T_COUNT+rcx*2]",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {}
+    },
+    {
+      "id": 48,
+      "kind": "wrong-register",
+      "line": 653,
+      "before": "pop rbp",
+      "after": "pop r9",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  inflate_dynamic+0x1bf: ret with callee-saved rbp not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 49,
+      "kind": "clobber-callee-saved",
+      "line": 55,
+      "before": "ret",
+      "after": "xor r12, r12\n    ret",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {}
+    },
+    {
+      "id": 50,
+      "kind": "delete",
+      "line": 540,
+      "before": "call getbits",
+      "after": "",
+      "caught_by": [
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "ghidra": "GATE FAILED: ghidra\n  inflate_dynamic: decompiled code shows a read of a register nobody initialised (often a helper taking arguments outside SysV order rdi, rsi, rdx, rcx, r8, r9, so its caller appears to pass garbage): `in_EAX`\n  decompiled C for review: /tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut4/tmp_qrxcor1/ws/decompiled.c\n",
+        "streams": "GATE FAILED: streams\ncase: records data, 1000 bytes, level 6, strategy rle, window 2^12, memLevel 4 (327 compressed bytes)\nzlib accepts this stream and produces 1000 bytes.\nyour program exited with status 1 after writing 0 bytes (0.04s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #7 (62 compressed bytes)\nzlib accepts this stream and produces 28 bytes.\nyour program exited with status 1 after writing 0 bytes (0.06s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 05c9b16ec4400cc4d06e3bf5fb51fb1bdb2ceaf982c57fb81af4fb19c1b4db6d2740680e501b942a5e41b0ff7ebc397e79b142bf7f5bdfff"
+      }
+    },
+    {
+      "id": 51,
+      "kind": "flip-branch",
+      "line": 559,
+      "before": "jae .Ly_cl_done",
+      "after": "jb .Ly_cl_done",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: records data, 1000 bytes, level 6, strategy rle, window 2^12, memLevel 4 (327 compressed bytes)\nzlib accepts this stream and produces 1000 bytes.\nyour program exited with status 1 after writing 0 bytes (0.02s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #7 (62 compressed bytes)\nzlib accepts this stream and produces 28 bytes.\nyour program exited with status 1 after writing 0 bytes (0.04s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 05c9b16ec4400cc4d06e3bf5fb51fb1bdb2ceaf982c57fb81af4fb19c1b4db6d2740680e501b942a5e41b0ff7ebc397e79b142bf7f5bdfff"
+      }
+    },
+    {
+      "id": 52,
+      "kind": "leave-df-set",
+      "line": 114,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi",
+        "streams"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  write_all+0x44: ret with the direction flag possibly set (std without cld)   (ret)\n",
+        "streams": "GATE FAILED: streams\ncase: 30 MB of zeros, level 9 (30536 compressed bytes)\nzlib accepts this stream and produces 31457280 bytes.\nyour program exited with status 1 after writing 8355332 bytes (0.25s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n"
+      }
+    },
+    {
+      "id": 53,
+      "kind": "off-by-one",
+      "line": 15,
+      "before": "dext:   .byte 0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13",
+      "after": "dext:   .byte 0,0,0,0,1,1,2,2,4,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: text data, 258 bytes, level 4, strategy filtered, window 2^9, memLevel 8, with mid-stream flushes (195 compressed bytes)\nzlib accepts this stream and produces 258 bytes.\nyour program exited with status 1 after writing 0 bytes (0.03s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n",
+        "malformed": "GATE FAILED: malformed\ncase: zlib stream of 854 bytes with 3 flipped bit(s) (854 compressed bytes)\nzlib accepts this stream and produces 2370 bytes.\nyour program exited with status 1 after writing 0 bytes (0.04s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n"
+      }
+    },
+    {
+      "id": 54,
+      "kind": "signedness",
+      "line": 608,
+      "before": "movzx edx, byte ptr [rcx+r13-1]",
+      "after": "movsx edx, byte ptr [rcx+r13-1]",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {}
+    },
+    {
+      "id": 55,
+      "kind": "wrong-register",
+      "line": 483,
+      "before": "add [rip+outpos], rax",
+      "after": "add [rip+outpos], rdx",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: zeros data, 2 bytes, level 0, strategy fixed, window 2^12, memLevel 7 (7 compressed bytes)\nzlib accepts this stream and produces 2 bytes.\nyour program exited with status 0 after writing 65535 bytes (0.05s).\nfirst differing output byte at offset 2: expected (end), got 0000000000000000\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninpu",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #6 (71 compressed bytes)\nzlib accepts this stream and produces 66 bytes.\nyour program exited with status 0 after writing 65535 bytes (0.04s).\nfirst differing output byte at offset 66: expected (end), got 0000000000000000\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n"
+      }
+    },
+    {
+      "id": 56,
+      "kind": "clobber-callee-saved",
+      "line": 197,
+      "before": "ret",
+      "after": "xor rbx, rbx\n    ret",
+      "caught_by": [
+        "static-abi",
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  decode+0x43: ret with callee-saved rbx not restored to its entry value   (ret)\n",
+        "streams": "GATE FAILED: streams\ncase: fixed block using length code 284 with 31 extra bits (7 compressed bytes)\nzlib accepts this stream and produces 517 bytes.\nyour program was killed by signal 11 SIGSEGV after writing 0 bytes (0.33s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 731cf960140000\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #4 (12 compressed bytes)\nzlib accepts this stream and produces 10 bytes.\nyour program was killed by signal 11 SIGSEGV after writing 0 bytes (0.22s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: d36d96991721667351e71300\n"
+      }
+    },
+    {
+      "id": 57,
+      "kind": "delete",
+      "line": 185,
+      "before": "and ecx, 7",
+      "after": "",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: fixed block using length code 284 with 31 extra bits (7 compressed bytes)\nzlib accepts this stream and produces 517 bytes.\nyour program exited with status 0 after writing 3 bytes (0.03s).\nfirst differing output byte at offset 1: expected 4141414141414141, got f050\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 731cf96014000",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #4 (12 compressed bytes)\nzlib accepts this stream and produces 10 bytes.\nyour program exited with status 0 after writing 6 bytes (0.06s).\nfirst differing output byte at offset 1: expected 831c9e58163cd12c, got 1c14062710\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: d36d96991721667351e71300\n"
+      }
+    },
+    {
+      "id": 58,
+      "kind": "flip-branch",
+      "line": 684,
+      "before": "jz .Lm_block",
+      "after": "jnz .Lm_block",
+      "caught_by": [
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "streams": "GATE FAILED: streams\ncase: empty final stored block (5 compressed bytes)\nzlib accepts this stream and produces 0 bytes.\nyour program exited with status 1 after writing 0 bytes (0.01s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 010000ffff\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #4 (12 compressed bytes)\nzlib accepts this stream and produces 10 bytes.\nyour program exited with status 1 after writing 0 bytes (0.03s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: d36d96991721667351e71300\n"
+      }
+    },
+    {
+      "id": 59,
+      "kind": "leave-df-set",
+      "line": 493,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi",
+        "streams",
+        "malformed"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "streams",
+        "malformed"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  inflate_stored+0xc1: ret with the direction flag possibly set (std without cld)   (ret)\n",
+        "streams": "GATE FAILED: streams\ncase: random data, 0 bytes, level 7, strategy filtered, window 2^15, memLevel 8, with mid-stream flushes (7 compressed bytes)\nzlib accepts this stream and produces 0 bytes.\nyour program exited with status 1 after writing 0 bytes (0.04s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\ninput hex: 000000ffff0300\n",
+        "malformed": "GATE FAILED: malformed\ncase: hand-built hostile stream #66 (290 compressed bytes)\nzlib accepts this stream and produces 244 bytes.\nyour program exited with status 1 after writing 0 bytes (0.03s).\nthe input is saved to failing_input.bin, the expected output to expected_output.bin\n"
+      }
+    }
+  ]
+}

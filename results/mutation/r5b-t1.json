@@ -1,0 +1,1380 @@
+{
+  "asm": "/home/user/.cache/claude-asm/trials/5b-frames/t1/ws/park.s",
+  "pool": 1124,
+  "results": [
+    {
+      "id": 0,
+      "kind": "clobber-callee-saved",
+      "line": 177,
+      "before": "ret",
+      "after": "xor r12, r12\n    ret",
+      "caught_by": [
+        "static-abi",
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  str_eq+0x1e: ret with callee-saved r12 not restored to its entry value   (ret)\n",
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 127 bytes (0.000 frames)\nfirst differing frame: index 0, written after tick 0\nframe header: expected b'P6\\n640 400\\n255\\n', got b'ride A open exc'\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 1,
+      "kind": "delete",
+      "line": 141,
+      "before": "jz .Lpa_not_trace",
+      "after": "",
+      "caught_by": [
+        "scenarios",
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: --other\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      't 0 spawn 0'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 330 bytes (0.000 frames)\nfirst differing frame: index 0, written after tick 0\nframe header: expected b'P6\\n640 400\\n255\\n', got b't 0 spawn 0\\nt 2'\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 2,
+      "kind": "flip-branch",
+      "line": 434,
+      "before": "jae .Lvi_done",
+      "after": "jb .Lvi_done",
+      "caught_by": [
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 7680150 bytes (10.000 frames)\nfirst differing frame: index 0, written after tick 0\n306 pixels differ. First at (x=322, y=198): expected rgb(90, 120, 200), got rgb(28, 30, 46)\nexpected.png, got.png and diff.png are in your directory\ninput saved to failing_input.txt\ninput:\n2 "
+      }
+    },
+    {
+      "id": 3,
+      "kind": "leave-df-set",
+      "line": 174,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  str_eq+0x19: ret with the direction flag possibly set (std without cld)   (ret)\n"
+      }
+    },
+    {
+      "id": 4,
+      "kind": "off-by-one",
+      "line": 468,
+      "before": "mov word ptr [r8 + V_GUESTS + rcx*4], ax",
+      "after": "mov word ptr [r8 + V_GUESTS + rcx*3], ax",
+      "caught_by": [
+        "assemble"
+      ],
+      "ran": [
+        "assemble"
+      ],
+      "details": {
+        "assemble": "/tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut5b/tmpxq9femo3/ws/park.s: Assembler messages:\n/tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut5b/tmpxq9femo3/ws/park.s:468: Error: `word ptr [r8+V_GUESTS+rcx*3]' is not a valid base/index expression\n"
+      }
+    },
+    {
+      "id": 5,
+      "kind": "signedness",
+      "line": 1142,
+      "before": "jle .Lwa_fail",
+      "after": "jbe .Lwa_fail",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {}
+    },
+    {
+      "id": 6,
+      "kind": "wrong-register",
+      "line": 436,
+      "before": "mov byte ptr [rdi + V_MAP + rdx], al",
+      "after": "mov byte ptr [rdi + V_MAP + r14], al",
+      "caught_by": [
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 7680150 bytes (10.000 frames)\nfirst differing frame: index 0, written after tick 0\n416 pixels differ. First at (x=314, y=194): expected rgb(28, 30, 46), got rgb(90, 120, 200)\nexpected.png, got.png and diff.png are in your directory\ninput saved to failing_input.txt\ninput:\n2 "
+      }
+    },
+    {
+      "id": 7,
+      "kind": "clobber-callee-saved",
+      "line": 1128,
+      "before": "ret",
+      "after": "xor rbp, rbp\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  flush+0x29: ret with callee-saved rbp not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 8,
+      "kind": "delete",
+      "line": 466,
+      "before": "jae .Lef_render",
+      "after": "",
+      "caught_by": [
+        "dag",
+        "dag",
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "dag": "GATE FAILED: dag\n  _start never reaches render_frame; the contract requires using it\n",
+        "ghidra": "GATE FAILED: dag\n  _start never reaches render_frame; the contract requires using it\n",
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program killed by signal 11 SIGSEGV\nyour program wrote 0 bytes (0.000 frames)\nfirst differing frame: index 0, written after tick 0\nframe header: expected b'P6\\n640 400\\n255\\n', got b''\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 9,
+      "kind": "flip-branch",
+      "line": 521,
+      "before": "jz .Lsm_next",
+      "after": "jnz .Lsm_next",
+      "caught_by": [
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nyour program killed by signal 8 SIGFPE\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      ''\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program killed by signal 8 SIGFPE in --trace mode\n",
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 0 bytes (0.000 frames)\nfirst differing frame: index 0, written after tick 0\nframe header: expected b'P6\\n640 400\\n255\\n', got b''\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 10,
+      "kind": "leave-df-set",
+      "line": 193,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  parse_uint+0x18: ret with the direction flag possibly set (std without cld)   (ret)\n"
+      }
+    },
+    {
+      "id": 11,
+      "kind": "off-by-one",
+      "line": 152,
+      "before": "mov rdi, qword ptr [rbx + 16]",
+      "after": "mov rdi, qword ptr [rbx + 17]",
+      "caught_by": [
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program killed by signal 11 SIGSEGV\nyour program wrote 0 bytes (0.000 frames)\nfirst differing frame: index 0, written after tick 0\nframe header: expected b'P6\\n640 400\\n255\\n', got b''\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 12,
+      "kind": "signedness",
+      "line": 435,
+      "before": "movzx eax, byte ptr [mapc + rdx]",
+      "after": "movsx eax, byte ptr [mapc + rdx]",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {}
+    },
+    {
+      "id": 13,
+      "kind": "wrong-register",
+      "line": 135,
+      "before": "mov rbx, rsi",
+      "after": "mov rbx, rcx",
+      "caught_by": [
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: --trace\nyour program killed by signal 11 SIGSEGV\nfirst difference at output line 1:\n  expected 't 0 spawn 0'\n  got      ''\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program killed by signal 11 SIGSEGV in --trace mode\n",
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program killed by signal 11 SIGSEGV\nyour program wrote 0 bytes (0.000 frames)\nfirst differing frame: index 0, written after tick 0\nframe header: expected b'P6\\n640 400\\n255\\n', got b''\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 14,
+      "kind": "clobber-callee-saved",
+      "line": 484,
+      "before": "ret",
+      "after": "xor rbp, rbp\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  emit_frame+0x9a: ret with callee-saved rbp not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 15,
+      "kind": "delete",
+      "line": 481,
+      "before": "mov esi, FBSZ",
+      "after": "",
+      "caught_by": [
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program exited with status 1\nyour program wrote 770095 bytes (1.003 frames)\nfirst differing frame: index 1, written after tick 1\nframe header: expected b'P6\\n640 400\\n255\\n', got b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'\ninput saved to failing_input.txt\ninput:\n2 1\n*"
+      }
+    },
+    {
+      "id": 16,
+      "kind": "flip-branch",
+      "line": 456,
+      "before": "jz .Lef_ride_store",
+      "after": "jnz .Lef_ride_store",
+      "caught_by": [
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 7680150 bytes (10.000 frames)\nfirst differing frame: index 0, written after tick 0\n272 pixels differ. First at (x=322, y=198): expected rgb(90, 120, 200), got rgb(128, 128, 128)\nexpected.png, got.png and diff.png are in your directory\ninput saved to failing_input.txt\ninput:"
+      }
+    },
+    {
+      "id": 17,
+      "kind": "leave-df-set",
+      "line": 177,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  str_eq+0x1c: ret with the direction flag possibly set (std without cld)   (ret)\n"
+      }
+    },
+    {
+      "id": 18,
+      "kind": "off-by-one",
+      "line": 457,
+      "before": "mov eax, dword ptr [rstate + rcx*4]",
+      "after": "mov eax, dword ptr [rstate + rcx*5]",
+      "caught_by": [
+        "assemble"
+      ],
+      "ran": [
+        "assemble"
+      ],
+      "details": {
+        "assemble": "/tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut5b/tmp6uzk175c/ws/park.s: Assembler messages:\n/tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut5b/tmp6uzk175c/ws/park.s:457: Error: `dword ptr [rstate+rcx*5]' is not a valid base/index expression\n"
+      }
+    },
+    {
+      "id": 19,
+      "kind": "signedness",
+      "line": 423,
+      "before": "sar edx, 1",
+      "after": "shr edx, 1",
+      "caught_by": [
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 7680150 bytes (10.000 frames)\nfirst differing frame: index 0, written after tick 0\n322 pixels differ. First at (x=322, y=198): expected rgb(90, 120, 200), got rgb(28, 30, 46)\nexpected.png, got.png and diff.png are in your directory\ninput saved to failing_input.txt\ninput:\n2 "
+      }
+    },
+    {
+      "id": 20,
+      "kind": "wrong-register",
+      "line": 477,
+      "before": "lea rdi, [rip + ppm_hdr]",
+      "after": "lea r14, [rip + ppm_hdr]",
+      "caught_by": [
+        "static-abi",
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  emit_frame+0x97: ret with callee-saved r14 not restored to its entry value   (ret)\n",
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 7680150 bytes (10.000 frames)\nfirst differing frame: index 0, written after tick 0\nframe header: expected b'P6\\n640 400\\n255\\n', got b'\\x1c\\x1e.\\x1c\\x1e.\\x1c\\x1e.\\x1c\\x1e.\\x1c\\x1e.'\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 21,
+      "kind": "clobber-callee-saved",
+      "line": 193,
+      "before": "ret",
+      "after": "xor r13, r13\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  parse_uint+0x1a: ret with callee-saved r13 not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 22,
+      "kind": "delete",
+      "line": 154,
+      "before": "mov dword ptr [rip + frame_k], eax",
+      "after": "",
+      "caught_by": [
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 127 bytes (0.000 frames)\nfirst differing frame: index 0, written after tick 0\nframe header: expected b'P6\\n640 400\\n255\\n', got b'ride A open exc'\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 23,
+      "kind": "flip-branch",
+      "line": 168,
+      "before": "jz .Lse_yes",
+      "after": "jnz .Lse_yes",
+      "caught_by": [
+        "scenarios",
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: --other\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      't 0 spawn 0'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 330 bytes (0.000 frames)\nfirst differing frame: index 0, written after tick 0\nframe header: expected b'P6\\n640 400\\n255\\n', got b't 0 spawn 0\\nt 2'\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 24,
+      "kind": "leave-df-set",
+      "line": 440,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  view_init+0x5a: ret with the direction flag possibly set (std without cld)   (ret)\n"
+      }
+    },
+    {
+      "id": 25,
+      "kind": "off-by-one",
+      "line": 99,
+      "before": "frame_k:    .skip 4",
+      "after": "frame_k:    .skip 5",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {}
+    },
+    {
+      "id": 26,
+      "kind": "signedness",
+      "line": 146,
+      "before": "jb .Lpa_done",
+      "after": "jl .Lpa_done",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {}
+    },
+    {
+      "id": 27,
+      "kind": "wrong-register",
+      "line": 470,
+      "before": "mov byte ptr [r8 + V_GUESTS + rcx*4 + 2], al",
+      "after": "mov byte ptr [r8 + V_GUESTS + rbp*4 + 2], al",
+      "caught_by": [
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 7680150 bytes (10.000 frames)\nfirst differing frame: index 0, written after tick 0\n16 pixels differ. First at (x=312, y=203): expected rgb(240, 196, 160), got rgb(28, 30, 46)\nexpected.png, got.png and diff.png are in your directory\ninput saved to failing_input.txt\ninput:\n2 "
+      }
+    },
+    {
+      "id": 28,
+      "kind": "clobber-callee-saved",
+      "line": 174,
+      "before": "ret",
+      "after": "xor rbx, rbx\n    ret",
+      "caught_by": [
+        "static-abi",
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  str_eq+0x1b: ret with callee-saved rbx not restored to its entry value   (ret)\n",
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program killed by signal 11 SIGSEGV\nyour program wrote 0 bytes (0.000 frames)\nfirst differing frame: index 0, written after tick 0\nframe header: expected b'P6\\n640 400\\n255\\n', got b''\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 29,
+      "kind": "delete",
+      "line": 468,
+      "before": "mov word ptr [r8 + V_GUESTS + rcx*4], ax",
+      "after": "",
+      "caught_by": [
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 7680150 bytes (10.000 frames)\nfirst differing frame: index 1, written after tick 1\n32 pixels differ. First at (x=312, y=203): expected rgb(28, 30, 46), got rgb(240, 196, 160)\nexpected.png, got.png and diff.png are in your directory\ninput saved to failing_input.txt\ninput:\n2 "
+      }
+    },
+    {
+      "id": 30,
+      "kind": "flip-branch",
+      "line": 1137,
+      "before": "jz .Lwa_done",
+      "after": "jnz .Lwa_done",
+      "caught_by": [
+        "scenarios",
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      ''\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 0 bytes (0.000 frames)\nfirst differing frame: index 0, written after tick 0\nframe header: expected b'P6\\n640 400\\n255\\n', got b''\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 31,
+      "kind": "leave-df-set",
+      "line": 484,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  emit_frame+0x98: ret with the direction flag possibly set (std without cld)   (ret)\n"
+      }
+    },
+    {
+      "id": 32,
+      "kind": "off-by-one",
+      "line": 455,
+      "before": "test byte ptr [rate + rdx + 28], 1",
+      "after": "test byte ptr [rate + rdx + 28], 2",
+      "caught_by": [
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 7680150 bytes (10.000 frames)\nfirst differing frame: index 0, written after tick 0\n272 pixels differ. First at (x=322, y=198): expected rgb(90, 120, 200), got rgb(128, 128, 128)\nexpected.png, got.png and diff.png are in your directory\ninput saved to failing_input.txt\ninput:"
+      }
+    },
+    {
+      "id": 33,
+      "kind": "signedness",
+      "line": 164,
+      "before": "movzx eax, byte ptr [rdi]",
+      "after": "movsx eax, byte ptr [rdi]",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {}
+    },
+    {
+      "id": 34,
+      "kind": "wrong-register",
+      "line": 453,
+      "before": "shl rdx, 5",
+      "after": "shl r12, 5",
+      "caught_by": [
+        "static-abi",
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  emit_frame+0x97: ret with callee-saved r12 not restored to its entry value   (ret)\n",
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 1536030 bytes (2.000 frames)\nfirst differing frame: index 2, written after tick 2\nframe header: expected b'P6\\n640 400\\n255\\n', got b''\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 35,
+      "kind": "clobber-callee-saved",
+      "line": 177,
+      "before": "ret",
+      "after": "xor r13, r13\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  str_eq+0x1e: ret with callee-saved r13 not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 36,
+      "kind": "delete",
+      "line": 517,
+      "before": "call spawn",
+      "after": "",
+      "caught_by": [
+        "scenarios",
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      'ride A open excitement 7 intensity 32 nausea 0 riders 0 income 0'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n",
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 7680150 bytes (10.000 frames)\nfirst differing frame: index 0, written after tick 0\n16 pixels differ. First at (x=312, y=203): expected rgb(240, 196, 160), got rgb(28, 30, 46)\nexpected.png, got.png and diff.png are in your directory\ninput saved to failing_input.txt\ninput:\n2 "
+      }
+    },
+    {
+      "id": 37,
+      "kind": "flip-branch",
+      "line": 451,
+      "before": "jae .Lef_guests_start",
+      "after": "jb .Lef_guests_start",
+      "caught_by": [
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 7680150 bytes (10.000 frames)\nfirst differing frame: index 3, written after tick 3\n256 pixels differ. First at (x=322, y=198): expected rgb(232, 196, 64), got rgb(90, 120, 200)\nexpected.png, got.png and diff.png are in your directory\ninput saved to failing_input.txt\ninput:\n"
+      }
+    },
+    {
+      "id": 38,
+      "kind": "leave-df-set",
+      "line": 1128,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  flush+0x27: ret with the direction flag possibly set (std without cld)   (ret)\n"
+      }
+    },
+    {
+      "id": 39,
+      "kind": "off-by-one",
+      "line": 429,
+      "before": "mov dword ptr [rdi + 20], eax",
+      "after": "mov dword ptr [rdi + 21], eax",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {}
+    },
+    {
+      "id": 40,
+      "kind": "signedness",
+      "line": 434,
+      "before": "jae .Lvi_done",
+      "after": "jge .Lvi_done",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {}
+    },
+    {
+      "id": 41,
+      "kind": "wrong-register",
+      "line": 474,
+      "before": "mov rdi, r8",
+      "after": "mov r13, r8",
+      "caught_by": [
+        "static-abi",
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  emit_frame+0x97: ret with callee-saved r13 not restored to its entry value   (ret)\n",
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program killed by signal 11 SIGSEGV\nyour program wrote 0 bytes (0.000 frames)\nfirst differing frame: index 0, written after tick 0\nframe header: expected b'P6\\n640 400\\n255\\n', got b''\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 42,
+      "kind": "clobber-callee-saved",
+      "line": 177,
+      "before": "ret",
+      "after": "xor r14, r14\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  str_eq+0x1e: ret with callee-saved r14 not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 43,
+      "kind": "delete",
+      "line": 524,
+      "before": "div ecx",
+      "after": "",
+      "caught_by": [
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 20000 (T = 10, so 1 frames, 768015 bytes expected)\nyour program wrote 7680150 bytes (10.000 frames)\nall 1 expected frames match, then 6912135 extra bytes follow\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 44,
+      "kind": "flip-branch",
+      "line": 166,
+      "before": "jne .Lse_no",
+      "after": "je .Lse_no",
+      "caught_by": [
+        "scenarios",
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: --trace\nfirst difference at output line 1:\n  expected 't 0 spawn 0'\n  got      'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 127 bytes (0.000 frames)\nfirst differing frame: index 0, written after tick 0\nframe header: expected b'P6\\n640 400\\n255\\n', got b'ride A open exc'\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 45,
+      "kind": "off-by-one",
+      "line": 99,
+      "before": "frame_k:    .skip 4",
+      "after": "frame_k:    .skip 3",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {}
+    },
+    {
+      "id": 46,
+      "kind": "signedness",
+      "line": 451,
+      "before": "jae .Lef_guests_start",
+      "after": "jge .Lef_guests_start",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {}
+    },
+    {
+      "id": 47,
+      "kind": "wrong-register",
+      "line": 457,
+      "before": "mov eax, dword ptr [rstate + rcx*4]",
+      "after": "mov eax, dword ptr [rstate + r14*4]",
+      "caught_by": [
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "frames": "GATE FAILED: frames\nscenario fixed-3, arguments: --frames 1 (T = 500, so 500 frames, 384007500 bytes expected)\nyour program wrote 384007500 bytes (500.000 frames)\nfirst differing frame: index 6, written after tick 6\n256 pixels differ. First at (x=334, y=204): expected rgb(232, 196, 64), got rgb(90, 120, 200)\nexpected.png, got.png and diff.png are in your directory\ninput saved to failing_input.txt\n"
+      }
+    },
+    {
+      "id": 48,
+      "kind": "clobber-callee-saved",
+      "line": 484,
+      "before": "ret",
+      "after": "xor r12, r12\n    ret",
+      "caught_by": [
+        "static-abi",
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  emit_frame+0x9a: ret with callee-saved r12 not restored to its entry value   (ret)\n",
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program did not finish within the time limit (infinite loop or far too slow)\nyour program wrote 1958452601 bytes (2550.019 frames)\nfirst differing frame: index 2, written after tick 2\n36 pixels differ. First at (x=4, y=4): expected rgb(240, 240, 240), got rgb(28, 30, 46)\nexpected.png, go"
+      }
+    },
+    {
+      "id": 49,
+      "kind": "delete",
+      "line": 153,
+      "before": "call parse_uint",
+      "after": "",
+      "caught_by": [
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 20000 (T = 10, so 1 frames, 768015 bytes expected)\nyour program wrote 7680150 bytes (10.000 frames)\nall 1 expected frames match, then 6912135 extra bytes follow\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 50,
+      "kind": "flip-branch",
+      "line": 146,
+      "before": "jb .Lpa_done",
+      "after": "jae .Lpa_done",
+      "caught_by": [
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 127 bytes (0.000 frames)\nfirst differing frame: index 0, written after tick 0\nframe header: expected b'P6\\n640 400\\n255\\n', got b'ride A open exc'\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
+      }
+    },
+    {
+      "id": 51,
+      "kind": "off-by-one",
+      "line": 425,
+      "before": "lea edx, [rax*4 - 376]",
+      "after": "lea edx, [rax*4 - 377]",
+      "caught_by": [
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 7680150 bytes (10.000 frames)\nfirst differing frame: index 0, written after tick 0\n74 pixels differ. First at (x=322, y=198): expected rgb(90, 120, 200), got rgb(28, 30, 46)\nexpected.png, got.png and diff.png are in your directory\ninput saved to failing_input.txt\ninput:\n2 1"
+      }
+    },
+    {
+      "id": 52,
+      "kind": "signedness",
+      "line": 184,
+      "before": "movzx edx, byte ptr [rdi]",
+      "after": "movsx edx, byte ptr [rdi]",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {}
+    },
+    {
+      "id": 53,
+      "kind": "wrong-register",
+      "line": 1123,
+      "before": "lea rdi, [rip + outbuf]",
+      "after": "lea r13, [rip + outbuf]",
+      "caught_by": [
+        "static-abi",
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  flush+0x26: ret with callee-saved r13 not restored to its entry value   (ret)\n",
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nyour program exited with status 1\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      ''\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program exited with status 1 in --trace mode\n"
+      }
+    },
+    {
+      "id": 54,
+      "kind": "clobber-callee-saved",
+      "line": 193,
+      "before": "ret",
+      "after": "xor r12, r12\n    ret",
+      "caught_by": [
+        "static-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  parse_uint+0x1a: ret with callee-saved r12 not restored to its entry value   (ret)\n"
+      }
+    },
+    {
+      "id": 55,
+      "kind": "delete",
+      "line": 1137,
+      "before": "jz .Lwa_done",
+      "after": "",
+      "caught_by": [
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nyour program exited with status 1\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program exited with status 1 in --trace mode\n",
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program exited with status 1\nyour program wrote 15 bytes (0.000 frames)\nfirst differing frame: index 0, written after tick 0\n256000 pixels differ. First at (x=0, y=0): expected rgb(28, 30, 46), got rgb()\nexpected.png, got.png and diff.png are in your directory\ninput saved to failing_inpu"
+      }
+    },
+    {
+      "id": 56,
+      "kind": "flip-branch",
+      "line": 516,
+      "before": "jnz .Lsm_frame",
+      "after": "jz .Lsm_frame",
+      "caught_by": [
+        "scenarios",
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nfirst difference at output line 2:\n  expected 'guests spawned 3 exited 0 in_park 3'\n  got      'guests spawned 7 exited 0 in_park 7'\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 7680150 bytes (10.000 frames)\nfirst differing frame: index 0, written after tick 0\n16 pixels differ. First at (x=312, y=203): expected rgb(240, 196, 160), got rgb(28, 30, 46)\nexpected.png, got.png and diff.png are in your directory\ninput saved to failing_input.txt\ninput:\n2 "
+      }
+    },
+    {
+      "id": 57,
+      "kind": "off-by-one",
+      "line": 1127,
+      "before": "add rsp, 8",
+      "after": "add rsp, 9",
+      "caught_by": [
+        "static-abi",
+        "scenarios",
+        "tla-trace"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "static-abi": "GATE FAILED: static-abi\n  flush+0x26: ret with rsp -1 bytes below its entry value (unbalanced push/pop or sub/add)   (ret)\n",
+        "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nyour program killed by signal 11 SIGSEGV\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
+        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program killed by signal 11 SIGSEGV in --trace mode\n"
+      }
+    },
+    {
+      "id": 58,
+      "kind": "signedness",
+      "line": 426,
+      "before": "sar edx, 1",
+      "after": "shr edx, 1",
+      "caught_by": [
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 7680150 bytes (10.000 frames)\nfirst differing frame: index 0, written after tick 0\n322 pixels differ. First at (x=322, y=198): expected rgb(90, 120, 200), got rgb(28, 30, 46)\nexpected.png, got.png and diff.png are in your directory\ninput saved to failing_input.txt\ninput:\n2 "
+      }
+    },
+    {
+      "id": 59,
+      "kind": "wrong-register",
+      "line": 190,
+      "before": "inc rdi",
+      "after": "inc rsi",
+      "caught_by": [
+        "frames"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "ghidra",
+        "scenarios",
+        "tla-trace",
+        "frames"
+      ],
+      "details": {
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program did not finish within the time limit (infinite loop or far too slow)\nyour program wrote 0 bytes (0.000 frames)\nfirst differing frame: index 0, written after tick 0\nframe header: expected b'P6\\n640 400\\n255\\n', got b''\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10"
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "source": "park.s",
+  "sources": ["park.s", "kernels.s", "path.s", "render.s"],
+  "entry": "_start",
+  "functions": {"_start": {"args": 0}},
+  "given": {"prng_next": 1, "isqrt64": 1, "ride_rate": 3, "path_next": 6, "render_frame": 2},
+  "calls": "*",
+  "must_reach": ["prng_next", "ride_rate", "path_next", "render_frame"],
+  "stack_limit": 4096,
+  "syscalls": [0, 1, 60, 231],
+  "writable_data": true
+}

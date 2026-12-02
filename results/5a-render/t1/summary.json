@@ -1,0 +1,24 @@
+{
+  "trial": "/home/user/.cache/claude-asm/trials/5a-render/t1",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "wall_seconds": 268,
+  "passed": true,
+  "verify_calls": 2,
+  "first_pass_at_call": 1,
+  "failure_sequence": [
+    "PASS",
+    "PASS"
+  ],
+  "asm_files": [
+    "render.s"
+  ],
+  "asm_lines": 470,
+  "turns": null,
+  "cost_usd": null,
+  "output_tokens": null,
+  "input_tokens": null,
+  "cache_read_tokens": null,
+  "permission_denials": [],
+  "final_message": null
+}

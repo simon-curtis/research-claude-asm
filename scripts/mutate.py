@@ -3,6 +3,7 @@
 Usage: mutate.py --rung DIR --asm FILE --out FILE [--count N] [--jobs N] [--seed S] [--fuzz-seconds N]
 """
 import argparse
+import difflib
 import json
 import os
 import random
@@ -83,6 +84,11 @@ def run_one(args, lines, mut, idx):
             "details": {g["gate"]: g["detail"][:400] for g in gates if not g["ok"]}}
 
 
+def changed_lines(base, lines):
+    matcher = difflib.SequenceMatcher(None, base, lines, autojunk=False)
+    return {j for tag, _, _, j1, j2 in matcher.get_opcodes() if tag != "equal" for j in range(j1, j2)}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rung", required=True)
@@ -93,10 +99,14 @@ def main():
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--fuzz-seconds", type=int, default=8)
     ap.add_argument("--tmp", default=None)
+    ap.add_argument("--changed-from", help="mutate only lines that differ from this base file")
     args = ap.parse_args()
     args.rung = os.path.abspath(args.rung)
     lines = open(args.asm).read().splitlines()
     pool = mutants(lines)
+    if args.changed_from:
+        changed = changed_lines(open(args.changed_from).read().splitlines(), lines)
+        pool = [m for m in pool if m[1] in changed]
     rng = random.Random(args.seed)
     by_kind = {}
     for m in pool:

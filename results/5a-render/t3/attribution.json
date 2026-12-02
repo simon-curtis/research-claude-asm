@@ -1,0 +1,28 @@
+[
+  {
+    "call": 1,
+    "first_failure_seen": "PASS",
+    "all_gates": {
+      "assemble": "ok",
+      "link": "ok",
+      "static-abi": "ok",
+      "dag": "ok",
+      "differential": "ok",
+      "ghidra": "ok",
+      "fuzz": "ok"
+    }
+  },
+  {
+    "call": 2,
+    "first_failure_seen": "PASS",
+    "all_gates": {
+      "assemble": "ok",
+      "link": "ok",
+      "static-abi": "ok",
+      "dag": "ok",
+      "differential": "ok",
+      "ghidra": "ok",
+      "fuzz": "ok"
+    }
+  }
+]

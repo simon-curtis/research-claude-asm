@@ -21,6 +21,12 @@ if [[ -d "$rung/given" ]]; then
     deny_given+=("Write(./$(basename "$f"))" "Edit(./$(basename "$f"))")
   done
 fi
+if [[ -d "$rung/seed" ]]; then
+  for f in "$rung/seed/"*; do
+    cp "$f" "$ws/"
+    chmod 644 "$ws/$(basename "$f")"
+  done
+fi
 cat > "$ws/verify" <<EOF
 #!/bin/sh
 exec python3 "$root/scripts/verify.py" --rung "$rung" --ws "$ws" --build "$trial/build" --log "$trial/verify-log.jsonl"

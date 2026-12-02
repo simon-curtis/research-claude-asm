@@ -108,9 +108,7 @@ Tools can lie too, so we test them.
 - **Calibration** comes before any trial on a rung. A known-good program must pass every gate. Programs with a known bug must each fail. For example, in rung 5a, `clang -O2` and `clang -Os` builds of the reference must pass. Four renderers with planted bugs must each fail, for example one that draws guests under the ride sprites. In rung 5b, seven broken frame writers must each fail, for example one with the camera off by a few pixels.
 - **Mutation tests** put small bugs into passing assembly, for example a flipped branch or a missing restore. Then we record which gate catches each bug.
 
-## Results so far
-
-The experiment is still running. These numbers are current, not final.
+## Results
 
 | Rung | Trials passed | `./verify` calls to pass | Assembly size | Cost per trial* |
 |---|---|---|---|---|
@@ -153,13 +151,17 @@ What we see:
   | 2 pathfind | 60 | 50 | 10 | 50 of 50 |
   | 3 park | 80 | 62 | 17 | 62 of 63 |
   | 4 inflate | 60 | 48 | 12 | 48 of 48 |
+  | 5a render | 60 | 51 | 9 | 51 of 51 |
+  | 5b frames* | 60 | 50 | 10 | 50 of 50 |
+
+  \* Rung 5b bugs go only into the lines that the model changed.
 
   The one rung 3 miss is a sampling gap. The bug changes a guest's nausea limit from 160 to 161. None of the 228 test parks ever has a guest at exactly 161. A wider search of seeds finds that case and catches the bug.
 
-  Rung 4 has one survivor that is equivalent only here. The bug breaks the code that handles a partial write. Our tests use blocking pipes, which always accept the full write, so that code never runs. No gate in any rung tests partial writes.
-- **Some tools catch nothing new.** In rung 3, the TLA+ trace check caught 27 planted bugs. The byte-for-byte scenario test caught the same 27. So the formal model found no bug that the other gates missed.
+  Two survivors are equivalent only because of the test setup. In rung 4, a bug breaks the code that handles a partial write. In rung 5b, a bug breaks the check for a failed `write`. Our tests use blocking pipes, so writes never come back short and never fail. No gate in any rung tests these cases.
+- **Some tools catch nothing new. Others are the only check.** In rung 3, the TLA+ trace check caught 27 planted bugs, and the byte-for-byte scenario test caught the same 27. In rung 5b, the `frames` gate was the only gate to catch 18 bugs, and `static-abi` was the only gate to catch 12. The rung 3 gates alone catch just 11 of the 60.
 
-So far, the answer is **yes, at this scale**. We have not found the failure point yet.
+The answer is **yes, at this scale**. No rung found the failure point.
 
 ## Limits
 
@@ -289,7 +291,7 @@ python3 scripts/mutate.py --rung rungs/1-kernels --asm results/1-kernels/t1/kern
 ```
 
 - `--asm` must be an assembly file that passes every gate. Any final file in `results/` will do.
-- The script makes 60 copies of the file (change this with `--count`). Each copy has one small bug, for example a flipped branch, a signed or unsigned swap, or a missing register restore.
+- The script makes 60 copies of the file (change this with `--count`). `--changed-from <file>` puts bugs only in lines that differ from that file. Rung 5b uses this with `rungs/5b-frames/seed/park.s`. Each copy has one small bug, for example a flipped branch, a signed or unsigned swap, or a missing register restore.
 - It runs all gates on each copy. It then prints how many bugs the gates caught, which gate caught each one, and which bugs survived.
 - `--out` is the JSON file for the full results.
 
