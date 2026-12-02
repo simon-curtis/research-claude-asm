@@ -6,6 +6,15 @@
 
 This repository is an experiment that answers that question with data. We give Claude Opus 5.5 a prompt. It writes assembly. Every instruction comes from the model; no compiler or code generator exists in its workspace. A set of strict tools then checks the result.
 
+<p align="center">
+  <a href="assets/park.mp4"><img src="assets/park.gif" width="640" alt="An isometric theme park: guests walk along paths, queue at rides and ride them. A tick counter runs in the corner."></a>
+</p>
+
+<p align="center"><sub>
+  A theme park that Claude wrote in assembly. The program simulates the park, draws each frame and writes it out as an image. It contains no compiled code.<br>
+  The clip shows 12 seconds. <a href="assets/park.mp4">Watch the full 2,000-tick run (66 s, mp4)</a>.
+</sub></p>
+
 ## Why this question
 
 People wrote large programs in assembly before C was common. RollerCoaster Tycoon (1999) is a famous late example: one person wrote almost the full game in x86 assembly. That person had an assembler, a debugger and a lot of skill.
@@ -47,7 +56,8 @@ Each rung is a harder program. Each rung must pass before the next one starts.
 | 2 `rungs/2-pathfind` | Breadth-first pathfinding for park guests on a grid | Memory safety, edge rules, tie-breaking |
 | 3 `rungs/3-park` | A full theme-park simulation as a Linux program: input parsing, guests, rides, queues, a trace mode and an ASCII map | A whole program, raw syscalls, and the rung 1 and 2 assembly as linked modules |
 | 4 `rungs/4-inflate` | A DEFLATE decompressor (RFC 1951) | A goal-level prompt with no pseudo-code. zlib is the reference, and we did not write it |
-| 5 `rungs/5a-render` | An isometric renderer for the park, and then a program that writes video frames | Sprites, transparency and draw order, exact to the pixel. **In progress** |
+| 5a `rungs/5a-render` | An isometric renderer: one function that draws a frame of the park into a 640 × 400 RGB buffer | Sprites, transparency and draw order, exact to the pixel |
+| 5b `rungs/5b-frames` | Join the parts: edit the rung 3 simulator so it calls the rung 5a renderer and writes a video, one frame for each tick | Change a large program the model did not see being written, without breaking its old behaviour |
 
 ### 2. The generator
 
@@ -82,6 +92,7 @@ Tools can lie too, so we test them.
 
 - **Lean 4** proves facts about the rung 1 spec. An executable Lean model agrees with the C reference on 25,004 cases.
 - **TLA+** model-checks the rung 3 protocol: 6 invariants, plus a liveness property ("every guest in a queue gets a ride").
+- **Calibration** comes before any trial on a rung. A known-good program must pass every gate. Programs with a known bug must each fail. For example, in rung 5a, `clang -O2` and `clang -Os` builds of the reference must pass. Four renderers with planted bugs must each fail, for example one that draws guests under the ride sprites. In rung 5b, seven broken frame writers must each fail, for example one with the camera off by a few pixels.
 - **Mutation tests** put small bugs into passing assembly, for example a flipped branch or a missing restore. Then we record which gate catches each bug.
 
 ## Results so far
@@ -94,19 +105,46 @@ The experiment is still running. These numbers are current, not final.
 | 2 pathfind | 3 of 3 | 1 | 141 to 163 lines | $0.18 to $0.20 |
 | 3 park | 3 of 3 | 2 to 3 | 1,383 to 1,568 lines | $0.84 to $1.04 |
 | 4 inflate | 3 of 3 | 1 to 2 | 597 to 689 lines | $0.91 to $1.01 |
+| 5a render | 3 of 3 | 1 | 418 to 480 lines | about $0.46† |
+| 5b frames | 3 of 3 | 1 | 181 to 211 diff lines on a 992-line simulator | $0.49 to $0.56 |
 
-\* Cost is the API-equivalent estimate that the CLI reports. The trials ran on a subscription.
+\* Cost is the API-equivalent estimate that the CLI reports. The trials ran on a subscription.<br>
+† The 5a t1 transcript is not complete, so its cost is not known.
+
+The video at the top is one binary built only from model-written trial output:
+
+- `kernels.s` from rung 1, trial 1
+- `path.s` from rung 2, trial 1
+- `park.s` from rung 3, trial 1, with the frames mode that rung 5b, trial 1 added
+- `render.s` from rung 5a, trial 1
+
+GNU `ld` links these four files. No compiler and no libc are involved. `ffmpeg` only joins the frames into a video file. The program writes 2,000 raw frames, which come to 1.5 GB before compression. `ffmpeg` reads them from a pipe, so they are never saved to disk. Every byte matches the C reference.
 
 What we see:
 
-- **The first program was correct each time.** In all 12 trials, the first submission passes every gate when we replay it against the fixed checkers. Every retry the model made came from a defect in our tools. No gate found a logic bug in model-written code.
+- **The first program was correct each time.** In all 18 trials, the first submission passes every gate when we replay it against the fixed checkers. Every retry the model made came from a defect in our tools. No gate found a logic bug in model-written code.
 - **The tools found more bugs in themselves than in the assembly.** We found and fixed these harness defects:
   - Ghidra refused paths that contain dot-folders.
   - A rung 3 ride letter clashed with the park entrance character.
   - Ghidra applied libc prototypes to helpers named `puts` and `putc`.
   - Parallel TLC runs raced on shared temp files.
-  - The static analyzer did not know that some calls never return.
-- **The gates do catch bugs when bugs exist.** On rungs 1 and 2, the gates caught every seeded bug that changes behaviour (53 of 53, and 50 of 50). The bugs that survived were equivalent: the program still behaves the same. On rung 3 the gates caught 62 of 80 seeded bugs. We have not finished classifying the survivors.
+  - The static analyzer did not know that some calls never return. This caused the only failed `./verify` call in rung 4.
+  - Only one end of the rung 5 framebuffer touched a guard page. A row drawn one line too high or too low went unnoticed. Now every case runs twice, once against each guard.
+  - The fault handler printed bytes from past the end of its message buffer, and `verify` then crashed on those bytes.
+  - An edit to `trial.sh` while a trial ran cut short the 5a t1 transcript. Bash reads a script while it runs it.
+- **The gates do catch bugs when bugs exist.** We put single-line bugs into passing code and count how many the gates catch. Some planted bugs do not change behaviour, for example a signed compare on a value that is never negative. We call these *equivalent*, and nothing can catch them.
+
+  | Rung | Bugs planted | Caught | Equivalent | Caught, of those that change behaviour |
+  |---|---|---|---|---|
+  | 1 kernels | 60 | 53 | 7 | 53 of 53 |
+  | 2 pathfind | 60 | 50 | 10 | 50 of 50 |
+  | 3 park | 80 | 62 | 17 | 62 of 63 |
+  | 4 inflate | 60 | 48 | 12 | 48 of 48 |
+
+  The one rung 3 miss is a sampling gap. The bug changes a guest's nausea limit from 160 to 161. None of the 228 test parks ever has a guest at exactly 161. A wider search of seeds finds that case and catches the bug.
+
+  Rung 4 has one survivor that is equivalent only here. The bug breaks the code that handles a partial write. Our tests use blocking pipes, which always accept the full write, so that code never runs. No gate in any rung tests partial writes.
+- **Some tools catch nothing new.** In rung 3, the TLA+ trace check caught 27 planted bugs. The byte-for-byte scenario test caught the same 27. So the formal model found no bug that the other gates missed.
 
 So far, the answer is **yes, at this scale**. We have not found the failure point yet.
 
@@ -116,6 +154,7 @@ So far, the answer is **yes, at this scale**. We have not found the failure poin
 - **Same family.** The same model family wrote the specs, the references and the code, in separate sessions. If both read the spec wrong in the same way, every gate passes.
 - **Checkable style.** The static analyzer requires the System V calling convention everywhere. Hand-written games often use custom register rules. We trade that freedom for checks we can trust.
 - **Small sample.** Three trials per rung show a trend. They do not give a precise success rate.
+- **Known test gaps.** No gate sends a partial write, and the rung 3 scenarios do not reach every value of every limit. A bug that only shows in such a case can pass.
 
 ## Repository map
 
@@ -220,7 +259,7 @@ Two environment variables change the defaults:
 - `CLAUDE_ASM_TRIALS` sets a different trials folder.
 - `CLAUDE_ASM_TIMEOUT` sets a time limit for a session. The default is `3h`.
 
-A trial uses your Claude plan or API key. Rungs 1 and 2 take about two minutes each. Rungs 3 and 4 take about five to six.
+A trial uses your Claude plan or API key. Rungs 1 and 2 take about two minutes each. Rungs 3, 4 and 5 take about three to six.
 
 ### Step 5: replay a trial
 
