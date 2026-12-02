@@ -149,16 +149,16 @@ What we see:
   |---|---|---|---|---|
   | 1 kernels | 60 | 53 | 7 | 53 of 53 |
   | 2 pathfind | 60 | 50 | 10 | 50 of 50 |
-  | 3 park | 80 | 62 | 17 | 62 of 63 |
-  | 4 inflate | 60 | 48 | 12 | 48 of 48 |
+  | 3 park | 80 | 62 | 15 | 62 of 65 |
+  | 4 inflate | 60 | 48 | 11 | 48 of 49 |
   | 5a render | 60 | 51 | 9 | 51 of 51 |
-  | 5b frames* | 60 | 50 | 10 | 50 of 50 |
+  | 5b frames* | 60 | 50 | 9 | 50 of 51 |
 
   \* Rung 5b bugs go only into the lines that the model changed.
 
-  The one rung 3 miss is a sampling gap. The bug changes a guest's nausea limit from 160 to 161. None of the 228 test parks ever has a guest at exactly 161. A wider search of seeds finds that case and catches the bug.
+  The three rung 3 misses are sampling gaps. One bug changes a guest's nausea limit from 160 to 161, and no test park has a guest at exactly 161. Two bugs make a buffer one byte too small, so the last queue slot or ride counter of ride 7 overlaps the next variable. The 228 test parks never fill those slots. A wider search of seeds catches all three.
 
-  Two survivors are equivalent only because of the test setup. In rung 4, a bug breaks the code that handles a partial write. In rung 5b, a bug breaks the check for a failed `write`. Our tests use blocking pipes, so writes never come back short and never fail. No gate in any rung tests these cases.
+  The rung 4 and 5b misses come from the test setup. In rung 4, a bug breaks the code that handles a partial write. In rung 5b, a bug breaks the check for a failed `write`. Our tests use blocking pipes, so writes never come back short and never fail. No gate in any rung tests these cases.
 - **Some tools catch nothing new. Others are the only check.** In rung 3, the TLA+ trace check caught 27 planted bugs, and the byte-for-byte scenario test caught the same 27. In rung 5b, the `frames` gate was the only gate to catch 18 bugs, and `static-abi` was the only gate to catch 12. The rung 3 gates alone catch just 11 of the 60.
 
 The answer is **yes, at this scale**. No rung found the failure point.
