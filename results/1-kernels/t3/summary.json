@@ -1,0 +1,23 @@
+{
+  "trial": "/home/user/.cache/claude-asm/trials/1-kernels/t3",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "wall_seconds": 118,
+  "passed": true,
+  "verify_calls": 1,
+  "first_pass_at_call": 1,
+  "failure_sequence": [
+    "PASS"
+  ],
+  "asm_files": [
+    "kernels.s"
+  ],
+  "asm_lines": 253,
+  "turns": 6,
+  "cost_usd": 0.3186051999999999,
+  "output_tokens": 8754,
+  "input_tokens": 12,
+  "cache_read_tokens": 73421,
+  "permission_denials": [],
+  "final_message": "`./verify` prints **ALL GATES PASSED**, and it did so on the first run. The gates caught no bugs because none got that far: I didn't have a first version that failed.\n\n`kernels.s` contains:\n\n- **`prng_next`**: xorshift64* exactly as the spec gives it, with one 64-bit multiply by `0x2545F4914F6CDD1D`.\n- **`isqrt64`**: the standard bit-by-bit integer square root, with no floating point. It first shifts the test bit down to the highest power of four that is \u2264 n, then runs up to 32 steps. Because it never rounds, `0` and `0xFFFFFFFFFFFFFFFF` come out exact.\n- **`ride_rate`**: copies the square-root loop inline rather than calling `isqrt64`, so it makes no calls at all. It saves the six callee-saved registers and keeps most accumulators in registers, with three slots on the stack: the `out` pointer, `max_speed` and `stall_at`. That's 80 bytes of stack against the 256-byte limit. For `n = 0` it checks the loop bound before reading anything from `segs`, and each record is read only at offsets +0 to +5.\n\nThings I handled up front that the gates would probably have caught otherwise:\n- `e` uses signed compares for the lift maximum, the brake cap at 900 and the `e <= 0` stall check; everything else uses unsigned compares.\n- `|dh|` for \u221232768 is computed in 64 bits, so it doesn't wrap.\n- `vert` is `|v \u2212 prev_v|`, starting from `prev_v = 0`.\n- Excitement is computed from the full 64-bit `exc` and `nausea` before anything is cut to 32 bits; every other field saturates at `0xFFFFFFFF`.\n- On a stall, the fields still hold their values from the last segment that completed, and `excitement` and `flags` are 0.\n\nIn `decompiled.c`, Ghidra shows `prng_next` and `isqrt64` cleanly, and the loop in `ride_rate` matches the spec. It does label `ride_rate` as returning `void`, but `eax` holds the excitement value on both exit paths, and the gates checked the return value.\n\nThe only file `./verify` created is `decompiled.c`. I can delete it if you don't want to keep it."
+}

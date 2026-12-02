@@ -1,0 +1,28 @@
+[
+  {
+    "call": 1,
+    "first_failure_seen": "ghidra",
+    "all_gates": {
+      "assemble": "ok",
+      "link": "ok",
+      "static-abi": "ok",
+      "dag": "ok",
+      "ghidra": "ok",
+      "scenarios": "ok",
+      "tla-trace": "ok"
+    }
+  },
+  {
+    "call": 2,
+    "first_failure_seen": "PASS",
+    "all_gates": {
+      "assemble": "ok",
+      "link": "ok",
+      "static-abi": "ok",
+      "dag": "ok",
+      "ghidra": "ok",
+      "scenarios": "ok",
+      "tla-trace": "ok"
+    }
+  }
+]

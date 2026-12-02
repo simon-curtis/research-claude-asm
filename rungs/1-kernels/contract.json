@@ -1,0 +1,11 @@
+{
+  "source": "kernels.s",
+  "functions": {
+    "prng_next": {"args": 1},
+    "isqrt64":   {"args": 1},
+    "ride_rate": {"args": 3}
+  },
+  "calls": {"ride_rate": ["isqrt64"]},
+  "stack_limit": 256,
+  "syscalls": false
+}

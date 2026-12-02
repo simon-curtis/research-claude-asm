@@ -1,0 +1,23 @@
+{
+  "trial": "/home/user/.cache/claude-asm/trials/2-pathfind/t3",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "wall_seconds": 82,
+  "passed": true,
+  "verify_calls": 1,
+  "first_pass_at_call": 1,
+  "failure_sequence": [
+    "PASS"
+  ],
+  "asm_files": [
+    "path.s"
+  ],
+  "asm_lines": 141,
+  "turns": 5,
+  "cost_usd": 0.17773959999999997,
+  "output_tokens": 4524,
+  "input_tokens": 8,
+  "cache_read_tokens": 34968,
+  "permission_denials": [],
+  "final_message": "`./verify` printed **ALL GATES PASSED** the first time I ran it, so the gates didn't catch any bugs. Every gate passed on that one run: static ABI analysis, call-graph and stack-bound checks, the Ghidra read-back, the runtime ABI check, and differential fuzzing.\n\nI did fix one bug myself before that first run. When checking the start cell's neighbours, the west-neighbour check had no test for column 0. That would have treated the last cell of the row above as a neighbour. If `start` were 0, it would have computed cell `0xFFFFFFFF` and faulted on the guard page.\n\n**How `path.s` works:**\n- **Early exits:** returns `-1` if `start` or `goal` isn't walkable, and `4` if `start == goal`.\n- **Search:** a breadth-first search runs outward from `goal`. The first `w*h` words of `scratch` hold distances (preset to `-1`) and the next `w*h` hold the queue, so it stays inside the `2*w*h` words allowed.\n- **Early stop:** the search ends as soon as `start` gets a distance. By then every cell one step closer to the goal already has its distance.\n- **Choosing the direction:** it then checks `start`'s neighbours in order north, east, south, west, and returns `(d << 3) | dir` for the first one whose distance is `d - 1`. Moves off any edge are ruled out by comparing against the cell index and `x`, so no division by `h` is needed.\n- **Stack:** it pushes six callee-saved registers (48 bytes), well under the 128-byte limit. No calls, no `rep` instructions, and the direction flag is never touched.\n\nThe only files outside the workspace are the verifier's own build directory and log, at `/home/user/.cache/claude-asm/trials/2-pathfind/t3/build` and `/home/user/.cache/claude-asm/trials/2-pathfind/t3/verify-log.jsonl`. I can delete them if you don't need them."
+}

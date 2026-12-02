@@ -1,0 +1,6 @@
+GATE FAILED: scenarios
+scenario tiny-8, arguments: --trace
+first difference at output line 2:
+  expected 't 1 join 0 E'
+  got      't 2 join 0 E'
+input (11015 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs

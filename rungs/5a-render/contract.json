@@ -1,0 +1,15 @@
+{
+  "source": "render.s",
+  "functions": {
+    "render_frame": {
+      "args": 2
+    }
+  },
+  "calls": "*",
+  "stack_limit": 512,
+  "syscalls": false,
+  "harness_ldflags": [
+    "-lz"
+  ],
+  "max_len": 8192
+}

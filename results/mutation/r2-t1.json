@@ -1,0 +1,1162 @@
+{
+  "asm": "/home/user/.cache/claude-asm/trials/2-pathfind/t1/ws/path.s",
+  "pool": 862,
+  "results": [
+    {
+      "id": 0,
+      "kind": "clobber-callee-saved",
+      "line": 41,
+      "before": "ret",
+      "after": "xor r14, r14\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 1,
+      "kind": "delete",
+      "line": 96,
+      "before": "VISIT .LnoW",
+      "after": "",
+      "caught_by": [
+        "link"
+      ],
+      "ran": [
+        "assemble",
+        "link"
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "flip-branch",
+      "line": 13,
+      "before": "je .Lfound",
+      "after": "jne .Lfound",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 3,
+      "kind": "leave-df-set",
+      "line": 137,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 4,
+      "kind": "off-by-one",
+      "line": 11,
+      "before": "mov dword ptr [r9 + rax*4], ebx",
+      "after": "mov dword ptr [r9 + rax*3], ebx",
+      "caught_by": [
+        "assemble"
+      ],
+      "ran": [
+        "assemble"
+      ]
+    },
+    {
+      "id": 5,
+      "kind": "signedness",
+      "line": 107,
+      "before": "jb .LpN",
+      "after": "jl .LpN",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 6,
+      "kind": "wrong-register",
+      "line": 68,
+      "before": "mov ebx, dword ptr [r9 + r13*4]",
+      "after": "mov ebx, dword ptr [r14 + r13*4]",
+      "caught_by": [
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 7,
+      "kind": "clobber-callee-saved",
+      "line": 141,
+      "before": "ret",
+      "after": "xor r14, r14\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 8,
+      "kind": "delete",
+      "line": 112,
+      "before": "lea edx, [r14 + 1]",
+      "after": "",
+      "caught_by": [
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 9,
+      "kind": "flip-branch",
+      "line": 94,
+      "before": "jz .LnoW",
+      "after": "jnz .LnoW",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 10,
+      "kind": "leave-df-set",
+      "line": 41,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 11,
+      "kind": "off-by-one",
+      "line": 11,
+      "before": "mov dword ptr [r9 + rax*4], ebx",
+      "after": "mov dword ptr [r9 + rax*5], ebx",
+      "caught_by": [
+        "assemble"
+      ],
+      "ran": [
+        "assemble"
+      ]
+    },
+    {
+      "id": 12,
+      "kind": "signedness",
+      "line": 114,
+      "before": "jae .LpE",
+      "after": "jge .LpE",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 13,
+      "kind": "wrong-register",
+      "line": 9,
+      "before": "cmp dword ptr [r9 + rax*4], -1",
+      "after": "cmp dword ptr [r9 + rdx*4], -1",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 14,
+      "kind": "clobber-callee-saved",
+      "line": 141,
+      "before": "ret",
+      "after": "xor rbp, rbp\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 15,
+      "kind": "delete",
+      "line": 76,
+      "before": "jb .LnoN",
+      "after": "",
+      "caught_by": [
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 16,
+      "kind": "flip-branch",
+      "line": 8,
+      "before": "jz \\skip",
+      "after": "jnz \\skip",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 17,
+      "kind": "leave-df-set",
+      "line": 141,
+      "before": "ret",
+      "after": "std\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 18,
+      "kind": "off-by-one",
+      "line": 36,
+      "before": "test byte ptr [rdi + r8], 1",
+      "after": "test byte ptr [rdi + r8], 0",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 19,
+      "kind": "signedness",
+      "line": 76,
+      "before": "jb .LnoN",
+      "after": "jl .LnoN",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 20,
+      "kind": "wrong-register",
+      "line": 134,
+      "before": "pop r13",
+      "after": "pop r8",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 21,
+      "kind": "clobber-callee-saved",
+      "line": 41,
+      "before": "ret",
+      "after": "xor rbp, rbp\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 22,
+      "kind": "delete",
+      "line": 58,
+      "before": "mov dword ptr [r9 + r8*4], 0",
+      "after": "",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 23,
+      "kind": "flip-branch",
+      "line": 10,
+      "before": "jne \\skip",
+      "after": "je \\skip",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 24,
+      "kind": "clobber-callee-saved",
+      "line": 41,
+      "before": "ret",
+      "after": "xor rbx, rbx\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 25,
+      "kind": "delete",
+      "line": 10,
+      "before": "jne \\skip",
+      "after": "",
+      "caught_by": [
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 26,
+      "kind": "flip-branch",
+      "line": 107,
+      "before": "jb .LpN",
+      "after": "jae .LpN",
+      "caught_by": [
+        "runtime-abi",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 27,
+      "kind": "off-by-one",
+      "line": 81,
+      "before": "lea edx, [r14 + 1]",
+      "after": "lea edx, [r14 + 0]",
+      "caught_by": [
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 28,
+      "kind": "signedness",
+      "line": 57,
+      "before": "jb .Linit",
+      "after": "jl .Linit",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 29,
+      "kind": "wrong-register",
+      "line": 58,
+      "before": "mov dword ptr [r9 + r8*4], 0",
+      "after": "mov dword ptr [r9 + r15*4], 0",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 30,
+      "kind": "clobber-callee-saved",
+      "line": 141,
+      "before": "ret",
+      "after": "xor r12, r12\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 31,
+      "kind": "delete",
+      "line": 45,
+      "before": "push r12",
+      "after": "",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 32,
+      "kind": "flip-branch",
+      "line": 65,
+      "before": "jae .Lunreachable",
+      "after": "jb .Lunreachable",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 33,
+      "kind": "off-by-one",
+      "line": 116,
+      "before": "PROBE 1, .LpE",
+      "after": "PROBE 2, .LpE",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 34,
+      "kind": "signedness",
+      "line": 65,
+      "before": "jae .Lunreachable",
+      "after": "jge .Lunreachable",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 35,
+      "kind": "wrong-register",
+      "line": 112,
+      "before": "lea edx, [r14 + 1]",
+      "after": "lea edx, [r12 + 1]",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 36,
+      "kind": "clobber-callee-saved",
+      "line": 137,
+      "before": "ret",
+      "after": "xor rbx, rbx\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 37,
+      "kind": "delete",
+      "line": 136,
+      "before": "pop rbx",
+      "after": "",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 38,
+      "kind": "flip-branch",
+      "line": 83,
+      "before": "jae .LnoE",
+      "after": "jb .LnoE",
+      "caught_by": [
+        "runtime-abi",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 39,
+      "kind": "off-by-one",
+      "line": 68,
+      "before": "mov ebx, dword ptr [r9 + r13*4]",
+      "after": "mov ebx, dword ptr [r9 + r13*5]",
+      "caught_by": [
+        "assemble"
+      ],
+      "ran": [
+        "assemble"
+      ]
+    },
+    {
+      "id": 40,
+      "kind": "signedness",
+      "line": 121,
+      "before": "jae .LpS",
+      "after": "jge .LpS",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 41,
+      "kind": "wrong-register",
+      "line": 44,
+      "before": "push rbx",
+      "after": "push rcx",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 42,
+      "kind": "clobber-callee-saved",
+      "line": 137,
+      "before": "ret",
+      "after": "xor r13, r13\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 43,
+      "kind": "delete",
+      "line": 48,
+      "before": "push r15",
+      "after": "",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 44,
+      "kind": "flip-branch",
+      "line": 125,
+      "before": "jz .LpW",
+      "after": "jnz .LpW",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 45,
+      "kind": "off-by-one",
+      "line": 34,
+      "before": "test byte ptr [rdi + rcx], 1",
+      "after": "test byte ptr [rdi + rcx], 2",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 46,
+      "kind": "signedness",
+      "line": 103,
+      "before": "div esi",
+      "after": "idiv esi",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 47,
+      "kind": "wrong-register",
+      "line": 48,
+      "before": "push r15",
+      "after": "push rdi",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 48,
+      "kind": "clobber-callee-saved",
+      "line": 41,
+      "before": "ret",
+      "after": "xor r12, r12\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 49,
+      "kind": "delete",
+      "line": 79,
+      "before": "VISIT .LnoN",
+      "after": "",
+      "caught_by": [
+        "link"
+      ],
+      "ran": [
+        "assemble",
+        "link"
+      ]
+    },
+    {
+      "id": 50,
+      "kind": "flip-branch",
+      "line": 114,
+      "before": "jae .LpE",
+      "after": "jb .LpE",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 51,
+      "kind": "off-by-one",
+      "line": 112,
+      "before": "lea edx, [r14 + 1]",
+      "after": "lea edx, [r14 + 0]",
+      "caught_by": [
+        "runtime-abi",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 52,
+      "kind": "signedness",
+      "line": 72,
+      "before": "div esi",
+      "after": "idiv esi",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 53,
+      "kind": "wrong-register",
+      "line": 34,
+      "before": "test byte ptr [rdi + rcx], 1",
+      "after": "test byte ptr [rdi + rbp], 1",
+      "caught_by": [
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 54,
+      "kind": "clobber-callee-saved",
+      "line": 137,
+      "before": "ret",
+      "after": "xor r14, r14\n    ret",
+      "caught_by": [
+        "static-abi",
+        "runtime-abi",
+        "runtime-abi"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 55,
+      "kind": "delete",
+      "line": 31,
+      "before": "mov edx, edx",
+      "after": "",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 56,
+      "kind": "flip-branch",
+      "line": 57,
+      "before": "jb .Linit",
+      "after": "jae .Linit",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 57,
+      "kind": "off-by-one",
+      "line": 126,
+      "before": "lea eax, [rcx - 1]",
+      "after": "lea eax, [rcx - 2]",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 58,
+      "kind": "signedness",
+      "line": 90,
+      "before": "jae .LnoS",
+      "after": "jge .LnoS",
+      "caught_by": [],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    },
+    {
+      "id": 59,
+      "kind": "wrong-register",
+      "line": 100,
+      "before": "lea r13d, [rbx - 1]",
+      "after": "lea r13d, [r10 - 1]",
+      "caught_by": [
+        "differential",
+        "differential"
+      ],
+      "ran": [
+        "assemble",
+        "link",
+        "static-abi",
+        "dag",
+        "differential",
+        "ghidra",
+        "fuzz"
+      ]
+    }
+  ]
+}

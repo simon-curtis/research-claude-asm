@@ -1,0 +1,9 @@
+{
+  "source": "path.s",
+  "functions": {
+    "path_next": {"args": 6}
+  },
+  "calls": {},
+  "stack_limit": 128,
+  "syscalls": false
+}

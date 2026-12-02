@@ -1,0 +1,23 @@
+{
+  "trial": "/home/user/.cache/claude-asm/trials/2-pathfind/t1",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "wall_seconds": 85,
+  "passed": true,
+  "verify_calls": 1,
+  "first_pass_at_call": 1,
+  "failure_sequence": [
+    "PASS"
+  ],
+  "asm_files": [
+    "path.s"
+  ],
+  "asm_lines": 144,
+  "turns": 6,
+  "cost_usd": 0.1921888,
+  "output_tokens": 4589,
+  "input_tokens": 10,
+  "cache_read_tokens": 48879,
+  "permission_denials": [],
+  "final_message": "`./verify` printed **ALL GATES PASSED** on the first run, so the gates didn't catch any bugs. There's nothing to report from failed runs.\n\nHow `path.s` works:\n- It checks that `start` and `goal` are walkable first, then handles `start == goal` by returning 4. It uses no stack in those cases.\n- Otherwise it runs a breadth-first search outward from `goal`. The first `w*h` words of `scratch` hold the distance array (every cell starts at -1), and the second `w*h` words hold the queue.\n- The search stops as soon as `start` is reached. This is safe because by then every cell at distance `d(start) - 1` already has its distance set.\n- It then checks `start`'s neighbours in order N, E, S, W and returns `(d << 3) | dir` for the first one that is walkable with distance `d - 1`. Each direction checks the edge of the map first, so it never wraps or reads outside the buffers.\n- Peak stack use is 40 bytes, from saving `rbx` and `r12`\u2013`r15`.\n\nThe upper halves of the arguments are cleared at entry, and the code uses only direct jumps.\n\nI read through Ghidra's output in `decompiled.c` and it matches the intended logic: the early exits, the distance-array setup, the queue loop and the edge-checked neighbour visits. The only workspace files are `path.s` and the gate's `decompiled.c`, and I left no build files or temporary files to clean up."
+}

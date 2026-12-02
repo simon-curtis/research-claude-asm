@@ -1,0 +1,24 @@
+{
+  "trial": "/home/user/.cache/claude-asm/trials/1-kernels/t2",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "wall_seconds": 150,
+  "passed": true,
+  "verify_calls": 2,
+  "first_pass_at_call": 1,
+  "failure_sequence": [
+    "PASS",
+    "PASS"
+  ],
+  "asm_files": [
+    "kernels.s"
+  ],
+  "asm_lines": 253,
+  "turns": 5,
+  "cost_usd": 0.30338139999999997,
+  "output_tokens": 8581,
+  "input_tokens": 8,
+  "cache_read_tokens": 40877,
+  "permission_denials": [],
+  "final_message": "`./verify` printed **ALL GATES PASSED** on the first run of `kernels.s`. The gates caught no bugs, so there is no list of fixes to give you.\n\nThe rest is how the code handles the spots most likely to fail:\n\n- **`isqrt64`:** it works out the square root one bit at a time using only integer math, so it is exact for every 64-bit input. Floating-point `sqrtsd` would give wrong answers above 2\u2075\u00b3. It returns 0 for an input of 0 without entering the main loop.\n- **`ride_rate`, registers:** it keeps the main running values in the registers it must save and restore. The rarer ones (output pointer, `n`, max speed, drop, max drop, intensity, previous speed) sit in a 56-byte stack frame. Total stack use is about 120 bytes, under the 256-byte limit, and the stack stays correctly aligned when it calls `isqrt64`.\n- **`ride_rate`, memory reads:** after calling `isqrt64` it re-reads the segment's `dh`, `len` and `bank` from the buffer instead of keeping them in registers the call could overwrite. That is the same 8-byte segment it already read, so it never reads outside the buffer. When `n = 0` it never reads `segs`.\n- **Comparisons and division:** `e` uses signed comparisons, as the spec requires. The accumulators use unsigned comparisons and unsigned division, and each field is capped at `0xFFFFFFFF` when stored.\n\nIn `decompiled.c`, Ghidra shows `isqrt64` as returning `void`. Its result really is returned in `eax` (the normal return register), so this is only how Ghidra displays it, and the gate passed anyway.\n\nThe only generated file in the workspace is `decompiled.c`, which `./verify` writes. I can delete it if you want; I've left `kernels.s` alone."
+}

@@ -1,0 +1,23 @@
+{
+  "trial": "/home/user/.cache/claude-asm/trials/1-kernels/t1",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "wall_seconds": 107,
+  "passed": true,
+  "verify_calls": 1,
+  "first_pass_at_call": 1,
+  "failure_sequence": [
+    "PASS"
+  ],
+  "asm_files": [
+    "kernels.s"
+  ],
+  "asm_lines": 247,
+  "turns": 4,
+  "cost_usd": 0.240841,
+  "output_tokens": 7760,
+  "input_tokens": 8,
+  "cache_read_tokens": 43715,
+  "permission_denials": [],
+  "final_message": "`./verify` printed **ALL GATES PASSED** on the first run, so the gates didn't catch any bugs. `kernels.s` passed every gate the first time: static ABI analysis, call-graph and stack-bound checks, the Ghidra read-back, the runtime ABI check, and differential fuzzing. I didn't read `decompiled.c` because nothing failed.\n\nThese are the spots where I expected bugs, and how the code handles them:\n\n- **`n` arrives as a 32-bit value.** I read it with `mov r13d, esi` so whatever is in the top half of `rsi` is ignored.\n- **`isqrt64` must be exact for all 64-bit inputs.** It uses a bit-by-bit integer method with no floating point, which handles both `0` and `0xFFFFFFFFFFFFFFFF`.\n- **`ride_rate` calls `isqrt64`, which wipes the scratch registers.** The running state lives in the registers a called function must preserve, the totals live in a 72-byte stack frame, and the segment fields are read again after each call. The stack is correctly aligned at the call and peaks at 136 bytes, well under the 256 limit.\n- **Signed versus unsigned checks.** `e` uses signed comparisons, and the totals, maximums and the over-32-bit capping use unsigned ones.\n- **Absolute values** (`|v - prev_v|`, `|dh|`) are done without branches.\n- **Speed can't be zero when dividing.** A segment that leaves `e <= 0` stops the loop before the division by `v`.\n- **No reads past the buffer.** Each segment is read only at its own offsets, and with `n = 0` nothing in `segs` is read.\n\n`decompiled.c` is the only file the gate run left behind; I can delete it if you'd like."
+}

@@ -1,0 +1,9 @@
+{
+  "source": "inflate.s",
+  "entry": "_start",
+  "functions": {"_start": {"args": 0}},
+  "calls": "*",
+  "stack_limit": 8192,
+  "syscalls": [0, 1, 60, 231],
+  "writable_data": true
+}

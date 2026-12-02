@@ -1,0 +1,9 @@
+name = "ridespec"
+defaultTargets = ["crosscheck"]
+
+[[lean_lib]]
+name = "RideSpec"
+
+[[lean_exe]]
+name = "crosscheck"
+root = "Main"

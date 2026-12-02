@@ -1,0 +1,28 @@
+{
+  "trial": "/home/user/.cache/claude-asm/trials/3-park/t3",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "wall_seconds": 253,
+  "passed": true,
+  "verify_calls": 2,
+  "first_pass_at_call": 2,
+  "failure_sequence": [
+    "ghidra",
+    "PASS"
+  ],
+  "asm_files": [
+    "kernels.s",
+    "path.s",
+    "park.s"
+  ],
+  "asm_lines": 1424,
+  "turns": 14,
+  "cost_usd": 0.9105978000000001,
+  "output_tokens": 26648,
+  "input_tokens": 22,
+  "cache_read_tokens": 289859,
+  "permission_denials": [
+    "Bash: {\"command\": \"sed -i -E 's/\\\\bputs\\\\b/out_str/g; s/\\\\bputc\\\\b/out_char/g; s/\\\\bputu\\\\b/out_uint/g; s/\\\\bflush\\\\b/out_flush/g; s/\\\\bspawn\\\\b/spawn_guest/g; s/\\\\be"
+  ],
+  "final_message": "`./verify` prints **ALL GATES PASSED**. It took two runs, and the gates caught one bug along the way.\n\n**What the gates caught:**\n- **Ghidra gate, first run.** I had named my output helpers `puts` and `putc`. Ghidra treated them as the libc functions with those names and used libc's signatures for them. That made `puts` look like it was passing a second argument it never set, and returning an uninitialised `eax`. The gate flagged this as a read of an uninitialised register (`in_EAX`). The code itself was fine. I renamed the helpers to `out_str`, `out_char`, `out_uint` and `out_flush`, and the next run passed everything.\n\nThe ABI, call-graph and stack-bound, differential output and trace, and TLA+ protocol gates all passed on the first run, so they didn't catch any logic bugs.\n\n**What's in `park.s`:**\n- **Input:** reads stdin in a loop until `read` returns 0, retrying on `EINTR`, then parses tokens from a buffer in `.bss`.\n- **Output:** goes through a 64 KiB buffer, and every flush loops until each byte is written.\n- **State:** all of it is in `.bss`. Rides and guests are stored as one array per field, and each ride has a 16-slot queue.\n- **Functions:** each tick phase is split into small helpers, and each helper keeps `rsp` 16-byte aligned at every call and saves only the callee-saved registers it uses. Peak stack use is a few hundred bytes, well under the 4096 limit.\n\nThe verifier also left `decompiled.c` in the workspace. Do you want me to delete it? I can't do it myself because only `./verify` is allowed to run here, so you'd need to remove it by hand or give me permission."
+}
