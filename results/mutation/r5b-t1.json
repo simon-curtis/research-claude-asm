@@ -1,5 +1,5 @@
 {
-  "asm": "/home/user/.cache/claude-asm/trials/5b-frames/t1/ws/park.s",
+  "asm": "results/5b-frames/t1/park.s",
   "pool": 1124,
   "results": [
     {
@@ -19,7 +19,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -44,7 +44,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -68,7 +68,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -91,7 +91,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -111,7 +111,7 @@
         "assemble"
       ],
       "details": {
-        "assemble": "/tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut5b/tmpxq9femo3/ws/park.s: Assembler messages:\n/tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut5b/tmpxq9femo3/ws/park.s:468: Error: `word ptr [r8+V_GUESTS+rcx*3]' is not a valid base/index expression\n"
+        "assemble": "/tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut-spock/tmp/tmp47s9pd8_/ws/park.s: Assembler messages:\n/tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut-spock/tmp/tmp47s9pd8_/ws/park.s:468: Error: `word ptr [r8+V_GUESTS+rcx*3]' is not a valid base/index expression\n"
       }
     },
     {
@@ -128,7 +128,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {}
@@ -149,7 +149,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -172,7 +172,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -197,7 +197,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -214,7 +214,7 @@
       "after": "jnz .Lsm_next",
       "caught_by": [
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "ran": [
@@ -224,12 +224,12 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
         "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nyour program killed by signal 8 SIGFPE\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      ''\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
-        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program killed by signal 8 SIGFPE in --trace mode\n",
+        "spock-trace": "GATE FAILED: spock-trace\n[crash] scenario fixed-0: your program killed by signal 8 SIGFPE in --trace mode\n",
         "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program wrote 0 bytes (0.000 frames)\nfirst differing frame: index 0, written after tick 0\nframe header: expected b'P6\\n640 400\\n255\\n', got b''\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
       }
     },
@@ -249,7 +249,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -272,7 +272,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -293,7 +293,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {}
@@ -306,7 +306,7 @@
       "after": "mov rbx, rcx",
       "caught_by": [
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "ran": [
@@ -316,12 +316,12 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
         "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: --trace\nyour program killed by signal 11 SIGSEGV\nfirst difference at output line 1:\n  expected 't 0 spawn 0'\n  got      ''\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
-        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program killed by signal 11 SIGSEGV in --trace mode\n",
+        "spock-trace": "GATE FAILED: spock-trace\n[crash] scenario fixed-0: your program killed by signal 11 SIGSEGV in --trace mode\n",
         "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program killed by signal 11 SIGSEGV\nyour program wrote 0 bytes (0.000 frames)\nfirst differing frame: index 0, written after tick 0\nframe header: expected b'P6\\n640 400\\n255\\n', got b''\ninput saved to failing_input.txt\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n"
       }
     },
@@ -341,7 +341,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -364,11 +364,11 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
-        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program exited with status 1\nyour program wrote 770095 bytes (1.003 frames)\nfirst differing frame: index 1, written after tick 1\nframe header: expected b'P6\\n640 400\\n255\\n', got b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'\ninput saved to failing_input.txt\ninput:\n2 1\n*"
+        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program exited with status 1\nyour program wrote 770063 bytes (1.003 frames)\nfirst differing frame: index 1, written after tick 1\nframe header: expected b'P6\\n640 400\\n255\\n', got b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'\ninput saved to failing_input.txt\ninput:\n2 1\n*"
       }
     },
     {
@@ -387,7 +387,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -410,7 +410,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -430,7 +430,7 @@
         "assemble"
       ],
       "details": {
-        "assemble": "/tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut5b/tmp6uzk175c/ws/park.s: Assembler messages:\n/tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut5b/tmp6uzk175c/ws/park.s:457: Error: `dword ptr [rstate+rcx*5]' is not a valid base/index expression\n"
+        "assemble": "/tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut-spock/tmp/tmpl0vg74d2/ws/park.s: Assembler messages:\n/tmp/claude-1000/-home-user--t3-projects-claude-asm/f90b0faa-2907-47c2-a8a6-6e063eb0d8e3/scratchpad/mut-spock/tmp/tmpl0vg74d2/ws/park.s:457: Error: `dword ptr [rstate+rcx*5]' is not a valid base/index expression\n"
       }
     },
     {
@@ -449,7 +449,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -473,7 +473,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -497,7 +497,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -520,7 +520,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -544,7 +544,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -568,7 +568,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -589,7 +589,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {}
@@ -608,7 +608,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {}
@@ -629,7 +629,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -653,7 +653,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -677,7 +677,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -701,7 +701,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -725,7 +725,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -748,7 +748,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -769,7 +769,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {}
@@ -791,7 +791,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -815,7 +815,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -839,7 +839,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -863,7 +863,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -886,7 +886,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -907,7 +907,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {}
@@ -926,7 +926,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {}
@@ -948,7 +948,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -972,7 +972,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -995,7 +995,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -1019,7 +1019,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -1041,7 +1041,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {}
@@ -1060,7 +1060,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {}
@@ -1081,7 +1081,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -1105,12 +1105,12 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
         "static-abi": "GATE FAILED: static-abi\n  emit_frame+0x9a: ret with callee-saved r12 not restored to its entry value   (ret)\n",
-        "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program did not finish within the time limit (infinite loop or far too slow)\nyour program wrote 1958452601 bytes (2550.019 frames)\nfirst differing frame: index 2, written after tick 2\n36 pixels differ. First at (x=4, y=4): expected rgb(240, 240, 240), got rgb(28, 30, 46)\nexpected.png, go"
+        "frames": "\n(timed out after 900s: likely an infinite loop)"
       }
     },
     {
@@ -1129,7 +1129,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -1152,7 +1152,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -1175,7 +1175,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -1196,7 +1196,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {}
@@ -1210,7 +1210,7 @@
       "caught_by": [
         "static-abi",
         "scenarios",
-        "tla-trace"
+        "spock-trace"
       ],
       "ran": [
         "assemble",
@@ -1219,13 +1219,13 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
         "static-abi": "GATE FAILED: static-abi\n  flush+0x26: ret with callee-saved r13 not restored to its entry value   (ret)\n",
         "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nyour program exited with status 1\nfirst difference at output line 1:\n  expected 'ride A open excitement 7 intensity 32 nausea 0 riders 2 income 0'\n  got      ''\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
-        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program exited with status 1 in --trace mode\n"
+        "spock-trace": "GATE FAILED: spock-trace\n[crash] scenario fixed-0: your program exited with status 1 in --trace mode\n"
       }
     },
     {
@@ -1244,7 +1244,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -1259,7 +1259,7 @@
       "after": "",
       "caught_by": [
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "ran": [
@@ -1269,12 +1269,12 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
         "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nyour program exited with status 1\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
-        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program exited with status 1 in --trace mode\n",
+        "spock-trace": "GATE FAILED: spock-trace\n[crash] scenario fixed-0: your program exited with status 1 in --trace mode\n",
         "frames": "GATE FAILED: frames\nscenario fixed-0, arguments: --frames 1 (T = 10, so 10 frames, 7680150 bytes expected)\nyour program exited with status 1\nyour program wrote 15 bytes (0.000 frames)\nfirst differing frame: index 0, written after tick 0\n256000 pixels differ. First at (x=0, y=0): expected rgb(28, 30, 46), got rgb()\nexpected.png, got.png and diff.png are in your directory\ninput saved to failing_inpu"
       }
     },
@@ -1295,7 +1295,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -1312,7 +1312,7 @@
       "caught_by": [
         "static-abi",
         "scenarios",
-        "tla-trace"
+        "spock-trace"
       ],
       "ran": [
         "assemble",
@@ -1321,13 +1321,13 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
         "static-abi": "GATE FAILED: static-abi\n  flush+0x26: ret with rsp -1 bytes below its entry value (unbalanced push/pop or sub/add)   (ret)\n",
         "scenarios": "GATE FAILED: scenarios\nscenario fixed-0, arguments: (no arguments)\nyour program killed by signal 11 SIGSEGV\ninput (32 bytes) saved to failing_input.txt; expected_output.txt and your_output.txt hold both outputs\ninput:\n2 1\n*A\n1\n1 1 0 1\n10 10 0 1\n10 7\n\n",
-        "tla-trace": "GATE FAILED: tla-trace\n[crash] scenario fixed-0: your program killed by signal 11 SIGSEGV in --trace mode\n"
+        "spock-trace": "GATE FAILED: spock-trace\n[crash] scenario fixed-0: your program killed by signal 11 SIGSEGV in --trace mode\n"
       }
     },
     {
@@ -1346,7 +1346,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {
@@ -1369,7 +1369,7 @@
         "dag",
         "ghidra",
         "scenarios",
-        "tla-trace",
+        "spock-trace",
         "frames"
       ],
       "details": {

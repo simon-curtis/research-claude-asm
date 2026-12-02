@@ -23,7 +23,8 @@ fi
 props=ghidra/support/launch.properties
 grep -q "^JAVA_HOME_OVERRIDE=$tools/jdk$" "$props" || { sed -i '/^JAVA_HOME_OVERRIDE=/d' "$props"; echo "JAVA_HOME_OVERRIDE=$tools/jdk" >> "$props"; }
 
-[[ -s tla2tools.jar ]] || curl -fL --retry 3 -o tla2tools.jar "https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar"
+spock/bin/spock --version 2>/dev/null | grep -q "0.7.0" || cargo install --locked --root "$tools/spock" --version 0.7.0 spock-cli
 
 "$tools/jdk/bin/java" -version 2>&1 | head -1
 echo "ghidra: $tools/ghidra/support/analyzeHeadless"
+"$tools/spock/bin/spock" --version

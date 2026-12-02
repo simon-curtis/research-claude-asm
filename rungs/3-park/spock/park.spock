@@ -1,0 +1,158 @@
+// The ride, queue and guest-location protocol of the park simulation.
+
+const GUESTS: Int;
+const RIDES: Int;
+const QMAX: Int;
+const CAPS: Seq<Int>;
+type Guest = 0..GUESTS;
+type Ride = 0..RIDES;
+
+type Loc = | Out | Walk | Away | Queued(Ride) | Riding(Ride)
+type Phase = | Idle | Loading | Running | Unloading
+
+struct State {
+    loc: Map<Guest, Loc>,
+    phase: Map<Ride, Phase>,
+    queue: Map<Ride, Seq<Guest>>,
+    riders: Map<Ride, Seq<Guest>>,
+}
+
+fn holds(s: Seq<Guest>, g: Guest) -> Bool {
+    if s.len() == 0 { false } else { s.head() == g || holds(s.tail(), g) }
+}
+
+fn distinct(s: Seq<Guest>) -> Bool {
+    if s.len() == 0 { true } else { !holds(s.tail(), s.head()) && distinct(s.tail()) }
+}
+
+impl State {
+    action init() -> State {
+        State {
+            loc: { g -> Out for g: Guest },
+            phase: { r -> Idle for r: Ride },
+            queue: { r -> [] for r: Ride },
+            riders: { r -> [] for r: Ride },
+        }
+    }
+
+    action spawn(self, g: Guest) -> State {
+        require self.loc[g] == Out;
+        Self { ..self, loc: self.loc.update(g, Walk) }
+    }
+
+    action leaving(self, g: Guest) -> State {
+        require self.loc[g] == Walk;
+        Self { ..self, loc: self.loc.update(g, Away) }
+    }
+
+    action exit(self, g: Guest) -> State {
+        require self.loc[g] == Away;
+        Self { ..self, loc: self.loc.update(g, Out) }
+    }
+
+    action join(self, g: Guest, r: Ride) -> State {
+        require self.loc[g] == Walk;
+        require self.queue[r].len() < QMAX;
+        Self { ..self, queue: self.queue.update(r, self.queue[r].push(g)), loc: self.loc.update(g, Queued(r)) }
+    }
+
+    action load(self, r: Ride) -> State {
+        require self.phase[r] == Idle;
+        require self.queue[r].len() > 0;
+        Self { ..self, phase: self.phase.update(r, Loading) }
+    }
+
+    action board(self, g: Guest, r: Ride) -> State {
+        require self.phase[r] == Loading;
+        require self.queue[r].len() > 0;
+        require self.queue[r].head() == g;
+        require self.riders[r].len() < CAPS[r];
+        Self {
+            ..self,
+            queue: self.queue.update(r, self.queue[r].tail()),
+            riders: self.riders.update(r, self.riders[r].push(g)),
+            loc: self.loc.update(g, Riding(r)),
+        }
+    }
+
+    action depart(self, r: Ride) -> State {
+        require self.phase[r] == Loading;
+        require self.riders[r].len() > 0;
+        require self.riders[r].len() == CAPS[r] || self.queue[r].len() == 0;
+        Self { ..self, phase: self.phase.update(r, Running) }
+    }
+
+    action arrive(self, r: Ride) -> State {
+        require self.phase[r] == Running;
+        Self { ..self, phase: self.phase.update(r, Unloading) }
+    }
+
+    action unload(self, g: Guest, r: Ride) -> State {
+        require self.phase[r] == Unloading;
+        require self.riders[r].len() > 0;
+        require self.riders[r].head() == g;
+        Self { ..self, riders: self.riders.update(r, self.riders[r].tail()), loc: self.loc.update(g, Walk) }
+    }
+
+    action idle(self, r: Ride) -> State {
+        require self.phase[r] == Unloading;
+        require self.riders[r].len() == 0;
+        Self { ..self, phase: self.phase.update(r, Idle) }
+    }
+
+    action next(self) -> State {
+        any {
+            any g: Guest { any { self.spawn(g), self.leaving(g), self.exit(g) } },
+            any g: Guest, r: Ride { any { self.join(g, r), self.board(g, r), self.unload(g, r) } },
+            any r: Ride { any { self.load(r), self.depart(r), self.arrive(r), self.idle(r) } },
+        }
+    }
+
+    fn consistent(self) -> Bool {
+        all g: Guest, r: Ride {
+            (self.loc[g] == Queued(r)) == holds(self.queue[r], g)
+                && (self.loc[g] == Riding(r)) == holds(self.riders[r], g)
+        }
+    }
+
+    fn no_duplicates(self) -> Bool {
+        all r: Ride { distinct(self.queue[r]) && distinct(self.riders[r]) }
+    }
+
+    fn capacity_ok(self) -> Bool {
+        all r: Ride { self.riders[r].len() <= CAPS[r] && self.queue[r].len() <= QMAX }
+    }
+
+    fn riders_only_when_active(self) -> Bool {
+        all r: Ride { self.riders[r].len() > 0 ==> self.phase[r] != Idle }
+    }
+
+    fn running_has_riders(self) -> Bool {
+        all r: Ride { self.phase[r] == Running ==> self.riders[r].len() > 0 }
+    }
+
+    fn queued_guests_ride() -> Temporal {
+        all g: Guest, r: Ride {
+            leads_to(|s: State| s.loc[g] == Queued(r), |s: State| s.loc[g] == Riding(r))
+        }
+    }
+}
+
+model small {
+    const GUESTS = 3;
+    const RIDES = 2;
+    const QMAX = 2;
+    const CAPS = [1, 2];
+    init = State::init;
+    next = State::next;
+    invariants = [State::consistent, State::no_duplicates, State::capacity_ok, State::riders_only_when_active, State::running_has_riders];
+    properties = [State::queued_guests_ride];
+    fairness = [
+        all r: Ride { weakly_fair(|s: State| s.load(r)) },
+        all r: Ride { weakly_fair(|s: State| s.depart(r)) },
+        all r: Ride { weakly_fair(|s: State| s.arrive(r)) },
+        all r: Ride { weakly_fair(|s: State| s.idle(r)) },
+        all g: Guest, r: Ride { weakly_fair(|s: State| s.board(g, r)) },
+        all g: Guest, r: Ride { weakly_fair(|s: State| s.unload(g, r)) },
+    ];
+}

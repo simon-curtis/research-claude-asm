@@ -15,6 +15,8 @@ This repository is an experiment that answers that question with data. We give C
   The clip shows 12 seconds. <a href="assets/park.mp4">Watch the full 2,000-tick run (66 s, mp4)</a>.
 </sub></p>
 
+Built on Ghidra, Spock, Lean, LLVM and other open projects. See [Credits](#credits) for the full list.
+
 ## Why this question
 
 Languages like FORTRAN (1957) and C (1972) exist because assembly is hard for people:
@@ -37,7 +39,7 @@ A *pit of success* is a setup where the easy path is also the correct path. For 
 | Memory safety | guard pages, seccomp sandbox, fuzzing |
 | Structured control flow | `dag`, `ghidra` |
 | Interfaces | `SPEC.md`, `contract.json`, read-only lower-rung modules |
-| "It compiles, so it fits" | `differential`, `scenarios`, `tla-trace` |
+| "It compiles, so it fits" | `differential`, `scenarios`, `spock-trace` |
 
 A language stops bad code before it exists. These gates catch it after, and show the model a counterexample. We want to know if that is enough.
 
@@ -54,7 +56,7 @@ A language stops bad code before it exists. These gates catch it after, and show
 - **This is not a compiler.** We do not want to replace C. Compilers are better at this job.
 - **This is not a game clone.** The park simulation is original. It uses no names, art, data or code from RollerCoaster Tycoon.
 - **This is not a speed test.** We check correctness, not how fast the assembly runs.
-- **This is not a proof of the binary.** TLA+ and Lean check the specs and models. Tests connect the binary to them. Tests give evidence, not proof.
+- **This is not a proof of the binary.** Spock and Lean check the specs and models. Tests connect the binary to them. Tests give evidence, not proof.
 - **This is not a general benchmark.** We test one model family on one architecture (x86-64 Linux).
 
 ## How it works
@@ -96,7 +98,7 @@ The session cannot use a compiler. It cannot read the hidden reference code. It 
 | `differential` | A hidden reference | The output must match exactly. |
 | `fuzz` | libFuzzer | Coverage-guided search for any difference from the reference. |
 | `scenarios` | Generated parks in a seccomp sandbox | The output must match byte for byte. Input arrives in random chunks. Any syscall other than read, write or exit kills the program. |
-| `tla-trace` | TLC (TLA+) | Each event the program prints must be a legal step in a formal model of rides, queues and guests. |
+| `spock-trace` | Spock | Each event the program prints must be a legal step in a formal model of rides, queues and guests. |
 | `streams`, `malformed` | zlib | Rung 4 must decode what zlib decodes, and reject what zlib rejects. |
 
 ### 4. The checks on the checks
@@ -104,7 +106,7 @@ The session cannot use a compiler. It cannot read the hidden reference code. It 
 Tools can lie too, so we test them.
 
 - **Lean 4** proves facts about the rung 1 spec. An executable Lean model agrees with the C reference on 25,004 cases.
-- **TLA+** model-checks the rung 3 protocol: 6 invariants, plus a liveness property ("every guest in a queue gets a ride").
+- **Spock** model-checks the rung 3 protocol: 5 invariants over typed state, plus a liveness property ("every guest in a queue gets a ride"). The model reaches 2,592 states.
 - **Calibration** comes before any trial on a rung. A known-good program must pass every gate. Programs with a known bug must each fail. For example, in rung 5a, `clang -O2` and `clang -Os` builds of the reference must pass. Four renderers with planted bugs must each fail, for example one that draws guests under the ride sprites. In rung 5b, seven broken frame writers must each fail, for example one with the camera off by a few pixels.
 - **Mutation tests** put small bugs into passing assembly, for example a flipped branch or a missing restore. Then we record which gate catches each bug.
 
@@ -138,7 +140,6 @@ What we see:
   - Ghidra refused paths that contain dot-folders.
   - A rung 3 ride letter clashed with the park entrance character.
   - Ghidra applied libc prototypes to helpers named `puts` and `putc`.
-  - Parallel TLC runs raced on shared temp files.
   - The static analyzer did not know that some calls never return. This caused the only failed `./verify` call in rung 4.
   - Only one end of the rung 5 framebuffer touched a guard page. A row drawn one line too high or too low went unnoticed. Now every case runs twice, once against each guard.
   - The fault handler printed bytes from past the end of its message buffer, and `verify` then crashed on those bytes.
@@ -159,7 +160,7 @@ What we see:
   The three rung 3 misses are sampling gaps. One bug changes a guest's nausea limit from 160 to 161, and no test park has a guest at exactly 161. Two bugs make a buffer one byte too small, so the last queue slot or ride counter of ride 7 overlaps the next variable. The 228 test parks never fill those slots. A wider search of seeds catches all three.
 
   The rung 4 and 5b misses come from the test setup. In rung 4, a bug breaks the code that handles a partial write. In rung 5b, a bug breaks the check for a failed `write`. Our tests use blocking pipes, so writes never come back short and never fail. No gate in any rung tests these cases.
-- **Some tools catch nothing new. Others are the only check.** In rung 3, the TLA+ trace check caught 27 planted bugs, and the byte-for-byte scenario test caught the same 27. In rung 5b, the `frames` gate was the only gate to catch 18 bugs, and `static-abi` was the only gate to catch 12. The rung 3 gates alone catch just 11 of the 60.
+- **Some tools catch nothing new. Others are the only check.** In rung 3, the Spock trace check caught 27 planted bugs, and the byte-for-byte scenario test caught the same 27. In rung 5b, the `frames` gate was the only gate to catch 18 bugs, and `static-abi` was the only gate to catch 12. The rung 3 gates alone catch just 11 of the 60.
 
 The answer is **yes, at this scale**. No rung found the failure point.
 
@@ -178,7 +179,7 @@ rungs/<n>/SPEC.md        the prompt the model sees
 rungs/<n>/contract.json  symbols, allowed calls, stack limit, syscalls
 rungs/<n>/hidden/        reference code and gate scripts (the model cannot read these)
 rungs/1-kernels/lean/    Lean model and proofs
-rungs/3-park/tla/        TLA+ model of the park protocol
+rungs/3-park/spock/      Spock model of the park protocol
 gates/                   static analyzer, DAG check, Ghidra scripts
 harness/                 ABI trampoline, sandbox, process runner
 scripts/                 bootstrap, verify, trial, attribution, mutation
@@ -205,6 +206,7 @@ Run all commands from the repository root.
 | Python 3 (we use 3.14) | Runs the gates. Rung 4 uses Python's built-in `zlib` module as its reference. |
 | Lean 4 through [`elan`](https://github.com/leanprover/elan) | Only for `check_specs.sh`. |
 | `curl`, `unzip`, `sha256sum` | Only for `bootstrap.sh`. |
+| Rust's [`cargo`](https://rustup.rs/) | Only for `bootstrap.sh`, which installs Spock with it. |
 | [`claude` CLI](https://docs.claude.com/en/docs/claude-code), signed in | Only for new trials. |
 
 ### Step 1: get the big tools
@@ -213,7 +215,7 @@ Run all commands from the repository root.
 ./scripts/bootstrap.sh
 ```
 
-This downloads JDK 25, Ghidra 12.2 and the TLA+ tools into `tools/`. Git ignores that folder. The script checks the Ghidra download against a SHA-256 hash. You can run it again at any time. It skips what is already there.
+This downloads JDK 25 and Ghidra 12.2 into `tools/`, and installs spock 0.7.0 there with cargo (`cargo install --locked spock-cli`). Git ignores that folder. The script checks the Ghidra download against a SHA-256 hash. You can run it again at any time. It skips what is already there.
 
 ### Step 2: check the assembly we already collected
 
@@ -247,8 +249,8 @@ You can also give `verify.py` your own hand-written assembly. That is the most d
 This needs no assembly. It does three things:
 
 1. It builds the Lean proofs for rung 1. It then compares the Lean model with the C reference on 25,004 cases.
-2. It runs the TLC model checker on the rung 3 park model. It prints `No error has been found` and a state count.
-3. It runs the C reference simulator, and checks that its traces are legal steps in the TLA+ model.
+2. It runs Spock on the rung 3 park model. It prints `small: ok, 2,592 distinct states` and the search depth.
+3. It runs the C reference simulator, and checks with `spock trace` that its traces are legal steps in the model.
 
 ### Step 4: run a new trial
 
@@ -304,3 +306,50 @@ A surviving bug is not always a miss. Some changes do not change behaviour, for 
 ```
 
 This replaces `results/` with copies from your trials folder. It then runs `scripts/scrub.sh`, which changes your home folder, this repository's path and your user name into generic values. So you can share the files safely.
+
+## Credits
+
+This experiment is built on other people's work. Each project below is listed with what it does here.
+
+### The model under test and its harness
+
+| Project | Role here |
+|---|---|
+| [Claude Opus 5.5](https://www.anthropic.com/claude) by Anthropic | The model under test. It writes every line of assembly in the trials. |
+| [Claude Sonnet 5.5](https://www.anthropic.com/claude) by Anthropic | A second reviewer in the cross-review panel for rung 6. |
+| [Claude Code](https://docs.claude.com/en/docs/claude-code) by Anthropic | Runs each trial headless, and drove the building of the harness. |
+
+### Checking the code
+
+| Project | Role here |
+|---|---|
+| [Ghidra](https://github.com/NationalSecurityAgency/ghidra) by the NSA | The `ghidra` gate decompiles the program and reads back what each function really takes and returns. |
+| [Spock](https://github.com/leostera/spock) by leostera | Model-checks the rung 3 park protocol (invariants and liveness), and `spock trace` checks every event the program prints against that model. |
+| [Lean 4](https://github.com/leanprover/lean4) and [elan](https://github.com/leanprover/elan) | Theorems about the rung 1 spec, and an executable model cross-checked against the C oracle on 25,004 cases. |
+| [LLVM](https://github.com/llvm/llvm-project): clang and [libFuzzer](https://llvm.org/docs/LibFuzzer.html) | Builds the hidden references, the harness and the fuzzers; libFuzzer drives the `fuzz` gate. |
+| [GNU Binutils](https://www.gnu.org/software/binutils/): `as`, `ld`, `objdump` | Assembles and links the model's code; `objdump` feeds the static ABI analysis. |
+| [zlib](https://github.com/madler/zlib) by Jean-loup Gailly and Mark Adler, through Python's `zlib` module | The reference that judges every rung 4 inflate result. |
+| [Eclipse Temurin](https://adoptium.net/) JDK 25 by Adoptium | Runs Ghidra. |
+| [Python](https://www.python.org/) | Runs the gates, the generators and the trial scripts. |
+| Linux [seccomp](https://www.kernel.org/doc/html/latest/userspace-api/seccomp_filter.html) | The sandbox that limits each program to the syscalls its rung allows. |
+| [TLA+](https://lamport.azurewebsites.net/tla/tla.html) by Leslie Lamport, and the [TLC model checker](https://github.com/tlaplus/tlaplus) (tla2tools 1.7.4) | The rung 3 and 5b trials in `results/` ran with a TLC trace gate; their transcripts, verify logs and attribution record its verdicts. |
+
+### Rung 7 (the shell)
+
+| Project | Role here |
+|---|---|
+| [bubblewrap](https://github.com/containers/bubblewrap) | Contains each shell under test in its own user and PID namespaces with a private `/work`. |
+| [GNU Bash](https://www.gnu.org/software/bash/) (`--posix`), [Zsh](https://www.zsh.org/) (sh emulation) and [dash](http://gondor.apana.org.au/~herbert/dash/) | Reference shells for the conformance cross-check against the C reference shell. |
+
+### Planning and review
+
+| Project | Role here |
+|---|---|
+| [make-no-mistakes](https://github.com/zedlanguage/make-no-mistakes) by Luke Hutchison | The plan DAG format in `docs/plan_dag.md`, its structural audit and the live viewer. |
+| [cross-review](https://github.com/lukehutch/skills/blob/main/cross-review.md) by Luke Hutchison | The multi-reviewer process used to check the rung 6 spec, references and gates. |
+
+### Media
+
+| Project | Role here |
+|---|---|
+| [FFmpeg](https://ffmpeg.org/) with [x264](https://www.videolan.org/developers/x264.html) | Encodes the park video and still from the rung 5b frame stream. |

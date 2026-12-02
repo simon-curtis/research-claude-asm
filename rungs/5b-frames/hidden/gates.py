@@ -18,7 +18,7 @@ spec = importlib.util.spec_from_file_location("park_gates", os.path.join(ROOT, "
 park = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(park)
 
-GATES = ["scenarios", "tla-trace", "frames"]
+GATES = ["scenarios", "spock-trace", "frames"]
 HEADER = b"P6\n640 400\n255\n"
 FRAME = len(HEADER) + 640 * 400 * 3
 
@@ -134,7 +134,7 @@ def main():
     cand_bin = rest[rest.index("--candidate") + 1] if "--candidate" in rest else os.path.join(build, "prog.elf")
     _, sandbox = park.build_tools(build)
     cand = [cand_bin] if "--no-sandbox" in rest else [sandbox, cand_bin]
-    return {"scenarios": park.gate_scenarios, "tla-trace": park.gate_tla, "frames": gate_frames}[gate](build, ws, cand)
+    return {"scenarios": park.gate_scenarios, "spock-trace": park.gate_spock, "frames": gate_frames}[gate](build, ws, cand)
 
 
 if __name__ == "__main__":

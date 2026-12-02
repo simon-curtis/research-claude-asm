@@ -1,7 +1,8 @@
-"""Rung 3 gates: differential scenarios and TLA+ trace validation.
+"""Rung 3 gates: differential scenarios and Spock trace validation.
 
 Usage: gates.py --list | gates.py <gate> <build-dir> <ws-dir> [--candidate BIN] [--no-sandbox]
 """
+import json
 import os
 import random
 import re
@@ -15,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RUNG = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(RUNG))
 TOOLS = os.path.join(ROOT, "tools")
-GATES = ["scenarios", "tla-trace"]
+GATES = ["scenarios", "spock-trace"]
 
 
 def build_tools(build):
@@ -245,67 +246,6 @@ def gate_scenarios(build, ws, cand):
 EVENT = re.compile(r"^t (\d+) (spawn|leaving|exit|join|load|board|depart|arrive|unload|idle)((?: \S+)*)$")
 
 
-def to_tla(trace_text, rides, caps):
-    records = []
-    for n, line in enumerate(trace_text.splitlines()):
-        m = EVENT.match(line)
-        if not m:
-            if line.startswith("ride "):
-                break
-            return None, f"trace line {n + 1} is not a valid event: {line!r}"
-        kind, args = m.group(2), m.group(3).split()
-        g, r = 0, 0
-        for a in args:
-            if a.isdigit():
-                g = int(a)
-            elif len(a) == 1 and "A" <= a <= "H":
-                r = ord(a) - ord("A") + 1
-            else:
-                return None, f"trace line {n + 1} has a bad argument: {line!r}"
-        records.append((kind, g, r, line))
-    return records, None
-
-
-def tla_module(records, rides, caps):
-    log = ",\n".join(f'[k |-> "{k}", g |-> {g}, r |-> {r}]' for k, g, r, _ in records)
-    cap = ", ".join(str(c) for c in caps)
-    return f"""---- MODULE ParkTrace ----
-EXTENDS Park, TLC
-TGuests == 0..63
-TRides == 1..{rides}
-TCap == <<{cap}>>
-Log == <<{log}>>
-VARIABLE i
-TInit == Init /\\ i = 1
-Apply(e) ==
-    CASE e.k = "spawn" -> Spawn(e.g)
-      [] e.k = "leaving" -> Leaving(e.g)
-      [] e.k = "exit" -> Exit(e.g)
-      [] e.k = "join" -> Join(e.g, e.r)
-      [] e.k = "load" -> Load(e.r)
-      [] e.k = "board" -> Board(e.g, e.r)
-      [] e.k = "depart" -> Depart(e.r)
-      [] e.k = "arrive" -> Arrive(e.r)
-      [] e.k = "unload" -> Unload(e.g, e.r)
-      [] e.k = "idle" -> Idle(e.r)
-TNext ==
-    \\/ i <= Len(Log) /\\ Apply(Log[i]) /\\ i' = i + 1
-    \\/ i > Len(Log) /\\ UNCHANGED <<vars, i>>
-====
-"""
-
-
-CFG = """CONSTANTS
-    Guests <- TGuests
-    Rides <- TRides
-    Cap <- TCap
-    QMax = 16
-INIT TInit
-NEXT TNext
-INVARIANT Inv
-"""
-
-
 def parse_rides(text):
     toks = text.split()
     w, h = int(toks[0]), int(toks[1])
@@ -319,57 +259,116 @@ def parse_rides(text):
     return rides, caps
 
 
-def tlc_check(name, text, cand, build):
+GUEST_EVENTS = {"spawn", "leaving", "exit"}
+RIDE_EVENTS = {"load", "depart", "arrive", "idle"}
+INVARIANTS = "State::consistent, State::no_duplicates, State::capacity_ok, State::riders_only_when_active, State::running_has_riders"
+
+
+def parse_events(trace_text, rides):
+    events = []
+    for n, line in enumerate(trace_text.splitlines()):
+        m = EVENT.match(line)
+        if not m:
+            if line.startswith("ride "):
+                break
+            return None, f"trace line {n + 1} is not a valid event: {line!r}"
+        kind, args = m.group(2), m.group(3).split()
+        guests = [int(a) for a in args if a.isdigit()]
+        letters = [a for a in args if len(a) == 1 and "A" <= a <= "H"]
+        if len(guests) + len(letters) != len(args):
+            return None, f"trace line {n + 1} has a bad argument: {line!r}"
+        want_g, want_r = kind not in RIDE_EVENTS, kind not in GUEST_EVENTS
+        if len(guests) != want_g or len(letters) != want_r:
+            return None, f"trace line {n + 1} has the wrong arguments for `{kind}`: {line!r}"
+        if guests and guests[0] > 63:
+            return None, f"trace line {n + 1} names guest {guests[0]}, but slots are 0 to 63: {line!r}"
+        if letters and ord(letters[0]) - ord("A") >= rides:
+            return None, f"trace line {n + 1} names ride {letters[0]}, but this park has {rides}: {line!r}"
+        events.append((kind, [*guests, *(ord(a) - ord("A") for a in letters)], line))
+    return events, None
+
+
+def spock_model(rides, caps):
+    with open(os.path.join(RUNG, "spock", "park.spock")) as f:
+        base = f.read()
+    return base + f"""
+model trace {{
+    const GUESTS = 64;
+    const RIDES = {rides};
+    const QMAX = 16;
+    const CAPS = [{", ".join(map(str, caps))}];
+    init = State::init;
+    next = State::next;
+    invariants = [{INVARIANTS}];
+}}
+"""
+
+
+def describe_state(state):
+    def where(v):
+        if isinstance(v, dict):
+            (kind, r), = v.items()
+            return f"{'queued at' if kind == 'Queued' else 'riding'} {chr(ord('A') + r)}"
+        return {"Walk": "walk", "Away": "leaving"}[v]
+    loc = ", ".join(f"{g} {where(v)}" for g, v in state["loc"] if v != "Out") or "none"
+    rides = "; ".join(f"{chr(ord('A') + r)}: {phase.lower()}, queue {dict(state['queue'])[r]}, riders {dict(state['riders'])[r]}"
+                      for r, phase in state["phase"])
+    return f"  guests in the park: {loc}\n  rides: {rides}"
+
+
+def spock_check(name, text, cand, build):
     code, out, err = run([*cand, "--trace"], text, 60, 7)
     if code != 0:
         return f"[crash] scenario {name}: your program {describe_exit(code)} in --trace mode"
     rides, caps = parse_rides(text)
-    records, problem = to_tla(out.decode(errors="replace"), rides, caps)
+    events, problem = parse_events(out.decode(errors="replace"), rides)
     if problem:
         return f"[malformed-trace] scenario {name}: {problem}"
-    d = os.path.join(build, "tla", name)
+    d = os.path.join(build, "spock", name)
     os.makedirs(d, exist_ok=True)
-    for f in ("Park.tla",):
-        with open(os.path.join(RUNG, "tla", f)) as src, open(os.path.join(d, f), "w") as dst:
-            dst.write(src.read())
-    with open(os.path.join(d, "ParkTrace.tla"), "w") as f:
-        f.write(tla_module(records, rides, caps))
-    with open(os.path.join(d, "ParkTrace.cfg"), "w") as f:
-        f.write(CFG)
-    os.makedirs(os.path.join(d, "tmp"), exist_ok=True)
-    p = subprocess.run([os.path.join(TOOLS, "jdk/bin/java"), "-Xss16m", "-XX:+UseParallelGC", f"-Djava.io.tmpdir={os.path.join(d, 'tmp')}", "-cp", os.path.join(TOOLS, "tla2tools.jar"), "tlc2.TLC",
-                        "-workers", "1", "-metadir", os.path.join(d, "meta"), "-cleanup", "ParkTrace"],
+    with open(os.path.join(d, "park.spock"), "w") as f:
+        f.write(spock_model(rides, caps))
+    with open(os.path.join(d, "run.jsonl"), "w") as f:
+        f.write('{"state":{}}\n')
+        f.writelines(json.dumps({"action": k, "args": a}) + "\n" for k, a, _ in events)
+    p = subprocess.run([os.path.join(TOOLS, "spock/bin/spock"), "trace", "park.spock", "run.jsonl", "--model", "trace", "--json"],
                        cwd=d, capture_output=True, text=True, timeout=600)
-    if "No error has been found" in p.stdout:
+    if p.returncode == 0:
         return None
-    if "Error: Deadlock reached" not in p.stdout and "is violated" not in p.stdout:
-        return f"[harness] TLC did not run cleanly on scenario {name} (not your bug):\n{p.stdout[-1500:]}"
-    states = re.findall(r"/\\ i = (\d+)", p.stdout)
-    idx = int(states[-1]) if states else None
-    violated = "is violated" in p.stdout
-    verdict = "violates an invariant" if violated else "is not allowed by the model"
-    tag = "[invariant]" if violated else "[model-rejects]"
-    last_state = p.stdout[p.stdout.rfind("State "):] if "State " in p.stdout else p.stdout[-1500:]
-    last_state = "\n".join(l for l in last_state.splitlines() if '<<"out", 0>>' not in l)[:2500]
-    if idx is not None and idx <= len(records):
-        ev = records[idx - 1][3]
-        return (f"{tag} scenario {name}: TLA+ model check failed. Trace event #{idx} `{ev}` {verdict} in this state "
-                f"(rides numbered from 1 = A; guest locations are <<kind, ride>> pairs):\n{last_state}\n"
-                f"input saved to failing_input.txt")
-    return f"{tag} scenario {name}: TLA+ model check failed:\n{p.stdout[-2500:]}"
+    if p.returncode not in (12, 14):
+        return f"[harness] spock did not run cleanly on scenario {name} (not your bug):\n{(p.stdout + p.stderr)[-1500:]}"
+    try:
+        return spock_feedback(name, p.returncode, json.loads(p.stdout), events)
+    except (ValueError, KeyError, IndexError, TypeError) as e:
+        return f"[harness] spock's report on scenario {name} did not parse ({e!r}; not your bug):\n{p.stdout[-1500:]}"
 
 
-def gate_tla(build, ws, cand):
+def spock_feedback(name, code, report, events):
+    outcome = report["outcome"]
+    behavior = report.get("behavior") or []
+    if code == 14:
+        idx = outcome["line"] - 1
+        state = describe_state(behavior[-1]["state"]) if behavior else ""
+        return (f"[model-rejects] scenario {name}: Spock trace check failed. Trace event #{idx} `{events[idx - 1][2]}` "
+                f"is not allowed by the model in this state:\n{state}\ninput saved to failing_input.txt")
+    idx = len(behavior) - 1
+    ev = f" after trace event #{idx} `{events[idx - 1][2]}`" if 0 < idx <= len(events) else ""
+    state = describe_state(behavior[-1]["state"]) if behavior else ""
+    return (f"[invariant] scenario {name}: Spock trace check failed. Invariant {outcome.get('name')} is violated{ev}:\n"
+            f"{state}\ninput saved to failing_input.txt")
+
+
+def gate_spock(build, ws, cand):
     build_tools(build)
     wanted = {"fixed-0", "fixed-1", "fixed-2", "fixed-3", *(f"tiny-{i}" for i in range(6)), *(f"small-{i}" for i in range(6)), "large-0", "large-1"}
     picks = [c for c in scenarios() if c[0] in wanted]
     with ThreadPoolExecutor(6) as ex:
-        results = list(ex.map(lambda c: (c, tlc_check(c[0], c[1], cand, build)), picks))
+        results = list(ex.map(lambda c: (c, spock_check(c[0], c[1], cand, build)), picks))
     for (name, text), r in results:
         if r:
             with open(os.path.join(ws, "failing_input.txt"), "w") as f:
                 f.write(text)
-            print("GATE FAILED: tla-trace\n" + r)
+            print("GATE FAILED: spock-trace\n" + r)
             return 1
     return 0
 
@@ -386,7 +385,7 @@ def main():
         cand_bin = os.path.join(build, "prog.elf")
     _, sandbox = build_tools(build)
     cand = [cand_bin] if "--no-sandbox" in rest else [sandbox, cand_bin]
-    return {"scenarios": gate_scenarios, "tla-trace": gate_tla}[gate](build, ws, cand)
+    return {"scenarios": gate_scenarios, "spock-trace": gate_spock}[gate](build, ws, cand)
 
 
 if __name__ == "__main__":
